@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ThemeProvider, type ThemeMode } from '../theme/index.js';
-import { byName, safeColor, safeCssSize, type Attribute, type Node, type Runtime } from '../../protocol/index.js';
+import { byName, safeColor, safeCssSize, RenderBudget, RenderBudgetExceeded, type Attribute, type Node, type Runtime } from '../../protocol/index.js';
 import { Text, Title, Caption, Badge, Code, MathText, Label, Bold, Italic, Underline, Strikethrough, Icon, Blockquote, CodeBlock } from '../components/text/index.js';
 import { Box, Row, Column, Flow, Card, Grid, GridItem, FlowItem, CarouselItem, Divider, Spacer, Table, TableRow, TableCell, List, ListItem, Popover, PopoverTrigger, PopoverContent, Carousel } from '../components/layout/index.js';
 import { Button, Pressable, Input, Textarea, Select, Checkbox, RadioGroup, Radio, Slider, DatePicker, SegmentedControl, type SelectOption } from '../components/interaction/index.js';
@@ -41,12 +41,14 @@ function resolvedStyle(read:(name:string)=>unknown):React.CSSProperties {
 }
 export function UIRenderer({runtime,showPlainText=false,targets,themeMode='light'}:Props){
   const [,revision]=useState(0),scope=runtime.scope();
+  const budget=new RenderBudget();
   const force=()=>revision(v=>v+1);
-  const render=(n:Node,key:React.Key,env:Scope=scope):React.ReactNode=>{
+  const render=(n:Node,key:React.Key,env:Scope=scope,depth=0):React.ReactNode=>{
+    budget.visit(depth);
     if(n.kind==='text')return showPlainText||n.text.trim()?<React.Fragment key={key}>{renderMarkdownText(n.text)}</React.Fragment>:null;
     if(n.kind==='expression'){try{const value=runtime.value(n.source,env);return <React.Fragment key={key}>{value==null?'':String(value)}</React.Fragment>;}catch(e){return <span key={key} className="iui-error" title={String(e)}>表达式错误</span>;}}
-    if(n.kind==='if'){let visible=false;try{visible=!!runtime.value(n.test,env);}catch{}return visible?<React.Fragment key={key}>{n.children.map((c,i)=>render(c,i,env))}</React.Fragment>:null;}
-    if(n.kind==='each'){let values:unknown=[];try{values=runtime.value(n.source,env);}catch{}if(!Array.isArray(values))return null;return <React.Fragment key={key}>{values.slice(0,100).map((v,i)=>{const local={...env,[n.item]:v,...(n.index?{[n.index]:i}:{})};const first=n.children.find(c=>c.kind==='element'&&c.attributes.key);const stable=first?.kind==='element'?String(get(first.attributes.key,local,runtime)??i):i;return <React.Fragment key={stable}>{n.children.map((c,j)=>render(c,j,local))}</React.Fragment>;})}</React.Fragment>;}
+    if(n.kind==='if'){let visible=false;try{visible=!!runtime.value(n.test,env);}catch{}return visible?<React.Fragment key={key}>{n.children.map((c,i)=>render(c,i,env,depth+1))}</React.Fragment>:null;}
+    if(n.kind==='each'){let values:unknown=[];try{values=runtime.value(n.source,env);}catch{}if(!Array.isArray(values))return null;return <React.Fragment key={key}>{values.slice(0,100).map((v,i)=>{const local={...env,[n.item]:v,...(n.index?{[n.index]:i}:{})};const first=n.children.find(c=>c.kind==='element'&&c.attributes.key);const stable=first?.kind==='element'?String(get(first.attributes.key,local,runtime)??i):i;return <React.Fragment key={stable}>{n.children.map((c,j)=>render(c,j,local,depth+1))}</React.Fragment>;})}</React.Fragment>;}
     const name=n.name,spec=byName.get(name),p=(name:string)=>get(n.attributes[name],env,runtime),event=(name:string)=>n.attributes[name]?.kind==='expression'?String(n.attributes[name].value):undefined;
     const action=(source:string|undefined,value?:unknown)=>{if(source)void runtime.event(source,value,env).then(force);};
     if(!spec||spec.support==='unsupported')return <UnsupportedComponent key={key} name={name}/>;
@@ -61,7 +63,7 @@ export function UIRenderer({runtime,showPlainText=false,targets,themeMode='light
         aspectRatio={p('aspectRatio')} layout={p('layout')} messageId={runtime.document.messageId} adapter={runtime.adapter}/>;
     }
     if(spec.support==='host')return <UnconfiguredHost key={key} name={name}/>;
-    const kids=n.children.map((c,i)=>render(c,i,env));
+    const kids=n.children.map((c,i)=>render(c,i,env,depth+1));
     const style=resolvedStyle(p);
     switch(name){
       case 'text':return <Text key={key} style={style}>{kids}</Text>;
@@ -113,7 +115,13 @@ export function UIRenderer({runtime,showPlainText=false,targets,themeMode='light
       default:return <UnsupportedComponent key={key} name={name}/>;
     }
   };
-  if (targets) return <>{runtime.document.children.map((node, index) =>
-    targets[index] ? createPortal(<ThemeProvider name="studio" mode={themeMode}><div className="iui-root">{render(node, index)}</div></ThemeProvider>, targets[index], index) : null)}</>;
-  return <div className="iui-root">{runtime.document.children.map((n,i)=>render(n,i))}</div>;
+  try {
+    if (targets) return <>{runtime.document.children.map((node, index) =>
+      targets[index] ? createPortal(<ThemeProvider name="studio" mode={themeMode}><div className="iui-root">{render(node, index)}</div></ThemeProvider>, targets[index], index) : null)}</>;
+    return <div className="iui-root">{runtime.document.children.map((n,i)=>render(n,i))}</div>;
+  } catch (error) {
+    if (!(error instanceof RenderBudgetExceeded)) throw error;
+    const fallback=<div className="iui-root"><p className="iui-error" role="alert">{error.message}</p></div>;
+    return targets ? (targets[0] ? createPortal(<ThemeProvider name="studio" mode={themeMode}>{fallback}</ThemeProvider>,targets[0]) : null) : fallback;
+  }
 }

@@ -19,4 +19,4 @@ export type HostAdapter = {
   /** Called only after a user presses Run. The host must review/allowlist this content. */
   authorizeAppBlock?: (request: AppBlockRequest) => Promise<{ ok: boolean; html?: string; message?: string }>;
 };
-export const limits = { sourceBytes: 200_000, nodes: 2_000, depth: 32, expressionSteps: 5_000, arrayItems: 1_000, stringLength: 20_000, actionLength: 8_000 } as const;
+export const limits = { sourceBytes: 200_000, nodes: 2_000, renderNodes: 2_000, depth: 32, expressionSteps: 5_000, arrayItems: 1_000, stringLength: 20_000, actionLength: 8_000 } as const;

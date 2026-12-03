@@ -269,6 +269,41 @@ test('DeepSeek body replacement and Markdown emphasis reflow reuse the running p
   } finally { close(); }
 });
 
+test('stable invalid replacements restore the original even with angle brackets, braces or empty text', async () => {
+  const contexts = ['A new reply with <angle brackets>', 'JSON: {"ok":true}', '<box><text>{missing}</text></box>', ''].map(text => {
+    const context=setup();
+    context.coordinator.start();
+    const body=context.dom.window.document.querySelector('.ds-assistant-message-main-content')!;
+    body.textContent=text;
+    context.coordinator.scan();
+    assert.equal(context.coordinator.status.rendered,1,'Keep the preview during brief reflows');
+    return {...context,body};
+  });
+  try {
+    await new Promise(resolve => setTimeout(resolve,900));
+    for(const {coordinator,body,sessions} of contexts){
+      coordinator.scan();
+      assert.equal(coordinator.status.rendered,0);
+      assert.equal(body.hasAttribute('data-iui-original-hidden'),false);
+      assert.equal(sessions[0].disposed,true);
+    }
+  } finally { for(const context of contexts)context.close(); }
+});
+
+test('site code elements containing backticks cannot expose nested DSL', () => {
+  for(const tag of ['pre','code']){
+    const {dom,coordinator,close}=setup(`<div class="ds-message"><div class="ds-markdown ds-assistant-message-main-content"><${tag}></${tag}></div></div>`);
+    try {
+      dom.window.document.querySelector(tag)!.textContent='`\n```\n<box><text>inert</text></box>\n````';
+      const body=dom.window.document.querySelector('.ds-assistant-message-main-content')!;
+      assert.equal(parseReplyParts(readDeepSeekReply(body),'code'),null);
+      coordinator.start();
+      assert.equal(coordinator.status.rendered,0);
+      assert.equal(body.hasAttribute('data-iui-original-hidden'),false);
+    } finally {close();}
+  }
+});
+
 test('observer handles insertion, removal, and replacement without self-write loops', async () => {
   const { dom, coordinator, sessions, close } = setup('<html><head></head><body></body></html>');
   try {
