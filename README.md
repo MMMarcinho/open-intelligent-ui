@@ -6,12 +6,14 @@ Open Intelligent UI 是一套独立的交互 UI 协议 v0.1 和 TypeScript / Rea
 
 这是一个**本地实验项目**，包含基于保存页静态结构开发的 DeepSeek Chrome MV3 扩展；尚未在真实账号页面安装验证，也未发布为 npm 包。它不声称兼容任何网站的私有协议。
 
+面向真实场景的接入顺序、宿主契约和验收标准见 [Roadmap](ROADMAP.md)。建议下一步先在一个受控宿主里落地可筛选的只读报告，逐步验证流式更新、状态保留和可观测性。
+
 ## 快速开始
 
 在仓库目录执行：
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -23,7 +25,7 @@ npm run typecheck   # TypeScript 检查
 npm run build       # 库、JSON Schema 和静态演示
 ```
 
-包目前标记为 `private`。项目还没有 lockfile；此前本机因 npm 注册表 DNS 不通，测试使用已有依赖目录，干净环境的独立安装尚未验证。
+包目前标记为 `private`。仓库已提交 `package-lock.json`，使用 `npm ci` 安装固定依赖；已在独立临时目录验证安装成功。
 
 ## 一个最小示例
 
@@ -41,7 +43,7 @@ npm run build       # 库、JSON Schema 和静态演示
 
 ## 交互工作台
 
-工作台把可编辑的协议文本和实际解析器、运行时、React 渲染结果放在同一页。它有七个场景：计算器、任务表单、趋势图、控件集锦、模拟评测台，以及需用户明确点击才能运行的俄罗斯方块和画板。可切换 Studio / Citrus 主题与明暗模式。
+工作台把可编辑的协议文本和实际解析器、运行时、React 渲染结果放在同一页。它有八个场景：计算器、任务表单、趋势图、控件集锦、模拟评测台、图片展示，以及需用户明确点击才能运行的俄罗斯方块和画板。可切换 Studio / Citrus 主题与明暗模式。
 
 ![交互工作台结构示意：左侧文本编辑，右侧交互结果](docs/assets/workbench-schematic.svg)
 
@@ -81,7 +83,7 @@ export function Demo() {
 | 环境 | 当前接线 | 边界 |
 | --- | --- | --- |
 | DeepSeek 网页 + Chrome 扩展 | 助手正文中的 DSL、普通文字混排、流式安全前缀与本地交互状态 | 只解析两个精确项目图片查询；不发送消息 |
-| DeepSeek Harness Web / Desktop | 助手文本块中的 Markdown / IUI、流式安全前缀与本地交互状态 | 未接图片、`AppBlock`、回传会话或本机系统动作 |
+| DeepSeek Harness Web / Desktop | 助手文本块中的 Markdown / IUI、流式安全前缀与本地交互状态；受限的显式图片路径、HTTP(S) URL 与当前消息图片附件 | 不搜索图片；未接 `AppBlock`、回传会话或本机系统动作 |
 | Muse App / Web | Agent 将 10 个标签的子集编译成 HTML widget，状态经 widget 桥保存 | 不自动替换聊天正文，不支持流式增量更新或 widget 直接发消息 |
 
 标签能被解析不等于适配器实现了同名宿主能力。详细差异见[当前能力总览](docs/CAPABILITIES.zh-CN.md)，三个适配器分别见[DeepSeek 网页](packages/chrome-extension/README.md)、[dsh](packages/dsh-plugin/README.md)和[Muse](packages/muse-app-adapter/README.md)。
@@ -92,6 +94,7 @@ export function Demo() {
 
 ## 文档
 
+- [真实场景接入 Roadmap](ROADMAP.md)
 - [当前能力与适配范围](docs/CAPABILITIES.zh-CN.md) · [dsh 插件](packages/dsh-plugin/README.md) · [Muse 适配器](packages/muse-app-adapter/README.md)
 - [协议规范](docs/PROTOCOL.zh-CN.md) · [已捕获格式的证据与边界](docs/CAPTURED_FORMAT.zh-CN.md)
 - [兼容矩阵](docs/COMPATIBILITY.zh-CN.md) · [组件画廊说明](test/README.zh-CN.md)

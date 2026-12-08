@@ -1,4 +1,4 @@
-import type { Document, Node } from './types.js';
+import { limits } from './types.js';
 import { componentNames } from './registry.js';
 export const documentSchema = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
@@ -12,7 +12,7 @@ export const documentSchema = {
     children: { type:'array', items:{$ref:'#/$defs/node'} }, diagnostics:{type:'array'}, complete:{type:'boolean'}
   },
   $defs: {
-    span:{type:'object',required:['start','end'],properties:{start:{type:'integer',minimum:0},end:{type:'integer',minimum:0}}},
+    span:{type:'object',required:['start','end'],properties:{start:{type:'integer',minimum:0},end:{type:'integer',minimum:-1}}},
     node:{oneOf:[
       {type:'object',required:['kind','text','span'],properties:{kind:{const:'text'},text:{type:'string'},span:{$ref:'#/$defs/span'}}},
       {type:'object',required:['kind','source','span'],properties:{kind:{const:'expression'},source:{type:'string'},span:{$ref:'#/$defs/span'}}},
@@ -24,17 +24,58 @@ export const documentSchema = {
 } as const;
 export function validateDocument(value: unknown): { ok: boolean; errors: string[] } {
   const errors: string[] = [];
-  if (!value || typeof value !== 'object') return { ok:false, errors:['document must be an object'] };
-  const d=value as Partial<Document>;
+  const record = (x: unknown): x is Record<string, unknown> => x !== null && typeof x === 'object' && !Array.isArray(x);
+  if (!record(value)) return { ok:false, errors:['document must be an object'] };
+  const d=value;
+  if (Object.keys(d).some(key => !['protocol','messageId','declarations','children','diagnostics','complete'].includes(key))) errors.push('unknown document property');
   if (d.protocol !== 'iui/0.1') errors.push('protocol must be iui/0.1');
   if (typeof d.messageId !== 'string' || !d.messageId) errors.push('messageId required');
   if (!Array.isArray(d.declarations)) errors.push('declarations array required');
   if (!Array.isArray(d.children)) errors.push('children array required');
   if (!Array.isArray(d.diagnostics)) errors.push('diagnostics array required');
   if (typeof d.complete!=='boolean') errors.push('complete boolean required');
-  const span=(x:unknown)=>!!x&&typeof x==='object'&&Number.isInteger((x as any).start)&&Number.isInteger((x as any).end)&&(x as any).start>=0&&(x as any).end>=-1;
-  if(Array.isArray(d.declarations))for(const x of d.declarations){if(typeof x.name!=='string'||typeof x.expression!=='string'||typeof x.state!=='boolean'||!span(x.span))errors.push('invalid declaration');}
-  const walk=(nodes:Node[],depth:number)=>{ if(depth>32){errors.push('depth budget exceeded');return;} for(const n of nodes){if(!n || typeof n!=='object' || !('kind' in n)){errors.push('invalid node');continue;}if(!span(n.span))errors.push('invalid span');if(n.kind==='element'){if(!componentNames.has(n.name)) errors.push(`unknown component ${n.name}`);if(!n.attributes||typeof n.attributes!=='object')errors.push('invalid attributes');else for(const a of Object.values(n.attributes)){if(!a||!['literal','expression'].includes(a.kind)||!span(a.span))errors.push('invalid attribute');}if(n.rawContent!==undefined&&(!['AppBlock','CodeBlock','WritingBlock'].includes(n.name)||typeof n.rawContent!=='string'||new TextEncoder().encode(n.rawContent).length>32_000))errors.push('invalid raw content');if(!Array.isArray(n.children))errors.push('invalid children');else walk(n.children,depth+1);} else if(n.kind==='if'||n.kind==='each'){if(!Array.isArray(n.children))errors.push('invalid children');else walk(n.children,depth+1);} else if(n.kind!=='text'&&n.kind!=='expression')errors.push('unknown node kind');}};
+  const span=(x:unknown)=>record(x)&&typeof x.start==='number'&&Number.isInteger(x.start)&&x.start>=0&&
+    typeof x.end==='number'&&Number.isInteger(x.end)&&(x.end===-1||x.end>=x.start);
+  if(Array.isArray(d.declarations))for(const x of d.declarations){
+    if(!record(x)||typeof x.name!=='string'||typeof x.expression!=='string'||typeof x.state!=='boolean'||
+      (x.setter!==undefined&&typeof x.setter!=='string')||!span(x.span))errors.push('invalid declaration');
+  }
+  if(Array.isArray(d.diagnostics))for(const x of d.diagnostics){
+    if(!record(x)||typeof x.code!=='string'||typeof x.message!=='string'||
+      !['error','warning'].includes(String(x.severity))||!span(x.span))errors.push('invalid diagnostic');
+  }
+  let count=0;
+  const walk=(nodes:unknown[],depth:number)=>{
+    for(const n of nodes){
+      if(++count>limits.nodes){errors.push('node budget exceeded');return;}
+      if(depth>limits.depth){errors.push('depth budget exceeded');return;}
+      if(!record(n)){errors.push('invalid node');continue;}
+      if(!span(n.span))errors.push('invalid span');
+      switch(n.kind){
+        case 'text':if(typeof n.text!=='string')errors.push('invalid text');break;
+        case 'expression':if(typeof n.source!=='string')errors.push('invalid expression');break;
+        case 'element':
+          if(typeof n.name!=='string'||!componentNames.has(n.name))errors.push('unknown component');
+          if(!record(n.attributes))errors.push('invalid attributes');
+          else for(const a of Object.values(n.attributes)){
+            if(!record(a)||!span(a.span)||
+              !(a.kind==='expression'?typeof a.value==='string':a.kind==='literal'&&(typeof a.value==='string'||typeof a.value==='boolean')))errors.push('invalid attribute');
+          }
+          if(n.rawContent!==undefined&&(!['AppBlock','CodeBlock','WritingBlock'].includes(String(n.name))||typeof n.rawContent!=='string'||new TextEncoder().encode(n.rawContent).length>32_000))errors.push('invalid raw content');
+          break;
+        case 'if':if(typeof n.test!=='string')errors.push('invalid condition');break;
+        case 'each':
+          if(typeof n.source!=='string'||typeof n.item!=='string'||(n.index!==undefined&&typeof n.index!=='string'))errors.push('invalid loop');
+          break;
+        default:errors.push('unknown node kind');
+      }
+      if(n.kind==='element'||n.kind==='if'||n.kind==='each'){
+        if(!Array.isArray(n.children))errors.push('invalid children');
+        else walk(n.children,depth+1);
+      }
+      if(count>limits.nodes)return;
+    }
+  };
   if(Array.isArray(d.children))walk(d.children,0);
   return {ok:errors.length===0,errors};
 }

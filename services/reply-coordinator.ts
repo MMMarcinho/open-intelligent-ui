@@ -1,4 +1,4 @@
-import { parseDsl, parseDslPreview, Runtime, SafeEvaluator, type Document as ProtocolDocument, type Node as ProtocolNode } from '../protocol/index.js';
+import { parseDsl, parseDslPreview, Runtime, SafeEvaluator, RenderBudget, type Document as ProtocolDocument, type Node as ProtocolNode } from '../protocol/index.js';
 import type { SiteAdapter, SiteMessage } from './site-adapter.js';
 import { SiteAdapterRegistry } from './adapter-registry.js';
 
@@ -71,9 +71,11 @@ function readyForPreview(document: ProtocolDocument): boolean {
   const runtime = new Runtime(document);
   const scope = runtime.scope();
   if (runtime.feedback.length) return false; // A declaration still depends on unfinished source.
-  const ready = (nodes: ProtocolNode[], env: Record<string, unknown>): boolean => {
+  const budget = new RenderBudget();
+  const ready = (nodes: ProtocolNode[], env: Record<string, unknown>, depth = 0): boolean => {
     try {
       for (const node of nodes) {
+        budget.visit(depth);
         if (node.kind === 'text') continue;
         if (node.kind === 'expression') {
           if (!referencesReady(node.source, new Set([...Object.keys(env), 'Number', 'String']))) return false;
@@ -81,7 +83,7 @@ function readyForPreview(document: ProtocolDocument): boolean {
         }
         if (node.kind === 'if') {
           if (!referencesReady(node.test, new Set([...Object.keys(env), 'Number', 'String']))) return false;
-          if (runtime.value(node.test, env) && !ready(node.children, env)) return false;
+          if (runtime.value(node.test, env) && !ready(node.children, env, depth + 1)) return false;
           continue;
         }
         if (node.kind === 'each') {
@@ -89,7 +91,7 @@ function readyForPreview(document: ProtocolDocument): boolean {
           const values = runtime.value(node.source, env);
           if (!Array.isArray(values)) return false;
           for (const [index, value] of values.slice(0, 100).entries()) {
-            if (!ready(node.children, { ...env, [node.item]: value, ...(node.index ? { [node.index]: index } : {}) })) return false;
+            if (!ready(node.children, { ...env, [node.item]: value, ...(node.index ? { [node.index]: index } : {}) }, depth + 1)) return false;
           }
           continue;
         }
@@ -99,7 +101,7 @@ function readyForPreview(document: ProtocolDocument): boolean {
             if (!/^on[A-Z]/.test(name)) runtime.value(String(attribute.value), env);
           }
         }
-        if (!ready(node.children, env)) return false;
+        if (!ready(node.children, env, depth + 1)) return false;
       }
       return true;
     } catch { return false; }
@@ -291,15 +293,12 @@ export class ReplyCoordinator {
     if (!parsed) {
       if (item) {
         item.lastText = message.text;
-        // A short Markdown reflow must not blank an interactive preview. A stable
-        // ordinary replacement, however, should eventually return to site text.
-        const ordinary = !!message.text.trim() && !/[<{]/.test(message.text);
-        if (ordinary) {
-          if (!item.invalidSince) {
-            item.invalidSince = Date.now();
-            setTimeout(() => { if (this.enabled && this.mounted.get(message.element) === item) this.scan(); }, 800);
-          } else if (Date.now() - item.invalidSince >= 750) this.unmount(message.element);
-        } else item.invalidSince = 0;
+        // Tolerate brief reflows, but restore the source after any sustained
+        // parse failure, including ordinary text containing '<' or '{'.
+        if (!item.invalidSince) {
+          item.invalidSince = Date.now();
+          setTimeout(() => { if (this.enabled && this.mounted.get(message.element) === item) this.scan(); }, 800);
+        } else if (Date.now() - item.invalidSince >= 750) this.unmount(message.element);
       }
       return;
     }

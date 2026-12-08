@@ -45,20 +45,17 @@ test('dsh text projection preserves Markdown order and previews a streaming IUI 
 
 test('browser composer mode controls rendering and persists across assistant updates', async () => {
   const dom = new JSDOM('<!doctype html><body></body>', { url: 'http://localhost/' });
-  const previous = {
-    window: globalThis.window,
-    document: globalThis.document,
-    MutationObserver: globalThis.MutationObserver,
-    navigator: globalThis.navigator,
-    IS_REACT_ACT_ENVIRONMENT: (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT,
-  };
-  Object.assign(globalThis, {
+  const globals = {
     window: dom.window,
     document: dom.window.document,
     MutationObserver: dom.window.MutationObserver,
     navigator: dom.window.navigator,
     IS_REACT_ACT_ENVIRONMENT: true,
-  });
+  };
+  const previous = new Map(Object.keys(globals).map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+  for (const [key, value] of Object.entries(globals)) {
+    Object.defineProperty(globalThis, key, { configurable: true, writable: true, value });
+  }
   try {
     let entry: { id: string; factory: (require: (name: string) => unknown) => { apply: (ctx: unknown) => void } } | undefined;
     runInNewContext(readFileSync(new URL('../packages/dsh-plugin/lib/client.js', import.meta.url), 'utf8'), {
@@ -158,12 +155,26 @@ test('browser composer mode controls rendering and persists across assistant upd
       cwd: '/workspace', loadImage: nativeLoader, renderMessageImages: () => null,
     }))));
     assert.equal(shadow.querySelector<HTMLImageElement>('img')?.src, 'blob:http://localhost/native');
+    const values=JSON.stringify(Array.from({length:20},(_,i)=>i));
+    const expanded='{@body const [large,setLarge]=DIL.useState(false)}<box><button onClick={()=>setLarge(true)}>Expand</button>{#if large}'+
+      Array.from({length:3},(_,i)=>`{#each ${values} as item${i}}`).join('')+'<text>leaf</text>'+'{/each}'.repeat(3)+'{/if}</box>';
+    await act(async () => root.render(React.createElement(React.StrictMode, null, React.createElement(button!), React.createElement(renderer!, {
+      node: { ...node, key: 'reply-budget', data: { ...node.data, blocks: [{ kind: 'text', text: expanded }] } },
+      renderMessageImages: () => null,
+    }))));
+    assert.equal(shadow.querySelector('button')?.textContent,'Expand');
+    await act(async () => shadow.querySelector<HTMLButtonElement>('button')!.click());
+    assert.match(shadow.querySelector('[role="alert"]')?.textContent ?? '',/消息级/);
+    assert.doesNotMatch(shadow.textContent ?? '',/leaf/);
     await act(async () => mount.querySelector<HTMLButtonElement>('[data-iui-dsh-toggle]')!.click());
     assert.equal(mount.querySelector('[data-iui-dsh-root]'), null);
     assert.match(mount.textContent ?? '', /<box>/);
     await act(async () => root.unmount());
   } finally {
-    Object.assign(globalThis, previous);
+    for (const [key, descriptor] of previous) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+      else Reflect.deleteProperty(globalThis, key);
+    }
     dom.window.close();
   }
 });

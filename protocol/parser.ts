@@ -20,6 +20,16 @@ function balanced(source:string,start:number,open='{',close='}'):number {
   }
   return -1;
 }
+/** Markdown fences close only on a standalone line with an equally long or longer run. */
+function fencedCodeEnd(source:string,start:number):number|null {
+  if (!/^ {0,3}$/.test(source.slice(source.lastIndexOf('\n',start-1)+1,start))) return null;
+  const opening=/^(`{3,}|~{3,})([^\n]*)/.exec(source.slice(start));
+  if (!opening || (opening[1][0]==='`' && opening[2].includes('`'))) return null;
+  const close=new RegExp(`^ {0,3}${opening[1][0]}{${opening[1].length},}[ \\t]*\\r?$`,'gm');
+  close.lastIndex=start+opening[0].length+1;
+  const match=close.exec(source);
+  return match?match.index+match[0].length:source.length;
+}
 function tagEnd(source:string,start:number):number {
   let quote='',braces=0;
   for(let i=start;i<source.length;i++){
@@ -100,8 +110,8 @@ export function parseDsl(source:string,messageId='preview',final=true,openContai
   try {while(i<source.length){
     if(source.startsWith('<!--',i)){const close=source.indexOf('-->',i+4);i=close<0?source.length:close+3;continue;}
     if(source.startsWith('```',i)||source.startsWith('~~~',i)){
-      const marker=source.slice(i,i+3),lineEnd=source.indexOf('\n',i),close=source.indexOf(marker,lineEnd<0?source.length:lineEnd+1);
-      i=close<0?source.length:close+3;continue;
+      const end=fencedCodeEnd(source,i);
+      if(end!==null){i=end;continue;}
     }
     if(source[i]==='`'){let n=1;while(source[i+n]==='`')n++;const marker='`'.repeat(n),close=source.indexOf(marker,i+n);i=close<0?source.length:close+n;continue;}
     if(source[i]==='\\'&&source[i+1]==='<'){
@@ -119,7 +129,10 @@ export function parseDsl(source:string,messageId='preview',final=true,openContai
       flush(i);const raw=source.slice(i+2,end-1).trim();let node:Node|null=null;
       if(raw.startsWith('if '))node={kind:'if',test:raw.slice(3).trim(),children:[],span:{start:i,end:-1}};
       else {const m=/^each\s+([\s\S]+)\s+as\s+([\w$]+)(?:\s*,\s*([\w$]+))?$/.exec(raw);if(m)node={kind:'each',source:m[1],item:m[2],index:m[3],children:[],span:{start:i,end:-1}};}
-      if(node){add(node);stack.push({name:node.kind,node:node as Node&{children:Node[]}});target=node.children;}
+      if(node){
+        if(stack.length>=limits.depth){diagnostics.push({code:'depth_budget',message:'嵌套超过 32 层',span:{start:i,end},severity:'error'});break;}
+        add(node);stack.push({name:node.kind,node:node as Node&{children:Node[]}});target=node.children;
+      }
       else diagnostics.push({code:'directive_syntax',message:'无效循环或条件指令',span:{start:i,end},severity:'error'});
       i=end;textStart=i;continue;
     }

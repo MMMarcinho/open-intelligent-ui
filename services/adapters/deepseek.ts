@@ -8,6 +8,12 @@ const proseTags = new Set(['P', 'DIV', 'SECTION', 'ARTICLE', 'UL', 'OL', 'LI', '
 type Point = { node: Node; offset: number };
 type Character = { start: Point; end: Point };
 
+function codeMarker(content:string,minimum:number):string {
+  let length=minimum;
+  for(const match of content.matchAll(/`+/g))length=Math.max(length,match[0].length+1);
+  return '`'.repeat(length);
+}
+
 function beside(node: Node, after: boolean): Point {
   const parent = node.parentNode;
   if (!parent) return { node, offset: after ? node.childNodes.length : 0 };
@@ -41,16 +47,20 @@ export function readDeepSeekReplySource(body: Element): { text: string; cloneTex
     if (element.tagName === 'BR') { append('\n', beside(element, false), beside(element, true)); return; }
     const isBlockCode = element.tagName === 'PRE' || element.classList.contains('ds-markdown-code-block');
     if (isBlockCode) {
+      const content=element.textContent ?? '';
+      const marker=codeMarker(content,3);
       line(beside(element, false));
-      append('```\n', beside(element, false), beside(element, false));
-      append(element.textContent ?? '', beside(element, false), beside(element, true));
-      append('\n```\n', beside(element, true), beside(element, true));
+      append(`${marker}\n`, beside(element, false), beside(element, false));
+      append(content, beside(element, false), beside(element, true));
+      append(`\n${marker}\n`, beside(element, true), beside(element, true));
       return;
     }
     if (element.tagName === 'CODE') {
-      append('`', beside(element, false), beside(element, false));
-      append(element.textContent ?? '', beside(element, false), beside(element, true));
-      append('`', beside(element, true), beside(element, true));
+      const content=element.textContent ?? '';
+      const marker=codeMarker(content,1);
+      append(`${marker} `, beside(element, false), beside(element, false));
+      append(content, beside(element, false), beside(element, true));
+      append(` ${marker}`, beside(element, true), beside(element, true));
       return;
     }
     const block = blockTags.has(element.tagName);

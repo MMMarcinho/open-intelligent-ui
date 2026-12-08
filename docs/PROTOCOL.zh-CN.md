@@ -6,7 +6,7 @@
 
 这是我们自己的版本化协议。外部可以生成严格 JSON AST，也可由当前适配器读取 Markdown 与受限标签 DSL，再归一化为同一个 `Document`。输入一律视为不可信数据。参考文本中的模型自述只说明样例意图，不定义本协议语法或真实 ChatGPT 接口。
 
-消息实例采用 `messageId` 隔离；文档根为 `protocol: "iui/0.1"`、`messageId`、`declarations`、`children`、`diagnostics`、`complete`。节点为 `text`、`expression`、`element`、`if`、`each`。属性为字面量或表达式；所有节点与属性带原文 `span.start/end`（UTF-16 字符偏移）。导出的 [JSON Schema](../dist/schema/document.schema.json) 描述结构，`validateDocument` 另做运行时结构检查。语义错误须在表达式解释和组件注册表阶段反馈。
+消息实例采用 `messageId` 隔离；文档根为 `protocol: "iui/0.1"`、`messageId`、`declarations`、`children`、`diagnostics`、`complete`。节点为 `text`、`expression`、`element`、`if`、`each`。属性为字面量或表达式；所有节点与属性带原文 `span.start/end`（UTF-16 字符偏移）；流式预览中未闭合容器的 `span.end` 为 `-1`。导出的 [JSON Schema](../dist/schema/document.schema.json) 描述结构，`validateDocument` 另做运行时结构检查。语义错误须在表达式解释和组件注册表阶段反馈。
 
 ## DSL 语法
 
@@ -21,7 +21,7 @@
 表达式文本 := {表达式}   // 在组件内部
 ```
 
-普通 Markdown 代码围栏、行内代码、HTML 注释、未知标签包裹内容和反斜杠转义的标签保持惰性。不会执行 HTML、脚本或不在注册表内的组件。Markdown 渲染只实现安全子集：粗体、斜体、删除线、行内/围栏代码和经过 URL 过滤的绝对 http(s) 链接；其余文本按字面显示。属性中的 `{@body ...}` 不合法。v0.1 没有 `{:else}`、可变变量、完整 JSX/JS、任意 CSS、任意 SVG 或浏览器脚本。
+普通 Markdown 代码围栏、行内代码、HTML 注释、未知标签包裹内容和反斜杠转义的标签保持惰性。围栏结束标记须独占一行、使用相同字符且长度不少于开始标记；代码内容中的短标记不会结束围栏。不会执行 HTML、脚本或不在注册表内的组件。Markdown 渲染只实现安全子集：粗体、斜体、删除线、行内/围栏代码和经过 URL 过滤的绝对 http(s) 链接；其余文本按字面显示。属性中的 `{@body ...}` 不合法。v0.1 没有 `{:else}`、可变变量、完整 JSX/JS、任意 CSS、任意 SVG 或浏览器脚本。
 
 外层字符串封装可由输入调用方明确做**一次** `JSON.parse`。解析器不会自动猜测多层转义，不会解码 HTML 实体，更不会 `eval`。污染样例需由来源修正或人工确认后再适配。
 
@@ -35,7 +35,7 @@
 
 ## 受限表达式与动作
 
-使用 Acorn **只解析** JS 形状的表达式，随后由 `SafeEvaluator` 解释白名单 AST。支持字面量、数组和对象、只读属性、算术/比较/逻辑/三元、模板字符串、箭头函数、数组 `includes/join/slice/map/filter/find/sort`、数值格式化、`Math.max/min/round/floor/ceil/abs`、`Number`、`String`、`JSON.stringify`。`sort` 操作副本。拒绝 `new`、赋值、任意函数调用、原型链、`constructor`、全局对象、DOM 和网络 API。最大输入 200 KB、2000 节点、32 层、每次表达式 5000 步、数组 1000 项、动作字符串 8 KB。资源预算错误产生诊断或运行时反馈；未来部署可按宿主需要进一步收紧。
+使用 Acorn **只解析** JS 形状的表达式，随后由 `SafeEvaluator` 解释白名单 AST。支持字面量、数组和对象、只读属性、算术/比较/逻辑/三元、模板字符串、箭头函数、数组 `includes/join/slice/map/filter/find/sort`、数值格式化、`Math.max/min/round/floor/ceil/abs`、`Number`、`String`、`JSON.stringify`。`sort` 操作副本。拒绝 `new`、赋值、任意函数调用、原型链、`constructor`、全局对象、DOM 和网络 API。最大输入 200 KB、2000 节点、32 层、每次表达式 5000 步、数组 1000 项、动作字符串 8 KB。预览检查和 React 渲染另有每条消息 2000 个展开节点的累计预算，所有根节点与嵌套循环共享；每层循环最多取 100 项。展开超限时适配器保留原文，独立渲染器显示错误提示。资源预算错误产生诊断或运行时反馈；未来部署可按宿主需要进一步收紧。
 
 `GenUI.copy(text)`、`GenUI.issueNewTurn(text)` 只在事件中生成 `HostAction`。默认适配器不执行；宿主提供 `requestAction` 并负责预览、用户确认、按 `id` 去重、权限、失败反馈。playground 的 copy 在用户再次确认后尝试写剪贴板；发起新对话仅显示未配置，不发送消息。资源查询由 `resolveResource` 合同交给授权宿主；无解析器时显示“宿主未配置”。当前项目图片宿主仅接受 `iui:readme-banner` 与 `iui:extension-icon` 两个精确查询，返回项目自有素材；不得从其他查询词推断或伪造来源。这是本项目的受限 host 实现，并不声称与原宿主的完整图片搜索等价。
 

@@ -1,10 +1,21 @@
 # 本地验证记录
 
-## 自动化
+## 2026-12-03 复核
 
-在项目目录执行 `npm test`：30 项通过，0 失败。覆盖最初三段交互样例、最新清单的截断定位和补全、逐字符流式解析、代码围栏惰性、表达式逃逸阻断、危险 URL、状态隔离，以及两份 AppBlock 原文块、沙箱 CSP 和游戏碰撞/旋转/消行核心。`npm run typecheck` 与 `npm run build` 均成功。
+本轮审查既有未提交改动，并在 Node.js 26.12.1 / npm 11.20.0、macOS 环境重新验证。结果只对应本轮源码与 lockfile，不代表已完成真实业务接入。
 
-## 实际浏览器
+- 在独立临时目录用相同 manifest / lockfile 执行 `npm ci --ignore-scripts`，安装成功；随后在本仓重新干净安装，并执行 `npm run typecheck`、`npm test`、`npm run build`，均成功，测试 **100 项通过、0 失败、0 跳过**。
+- 初次依赖审计发现 jsdom 的间接依赖 `ws@8.22.0` 命中 [GHSA-37g9-w4hg-h9qr](https://github.com/websockets/ws/security/advisories/GHSA-37g9-w4hg-h9qr)。在原依赖范围内仅更新该 lock 条目至 `8.23.1`；修订后的 lock 审计和本仓干净安装均报告 **0 个已知漏洞**。这是执行时的审计结果，不是永久安全保证。
+- `packages/dsh-plugin/lib/client.js` 和 `lib/index.js` 连续重建后的 SHA-256 一致；产物由当前源码和锁定工具链生成，消除了原构建注释中对开发机共享依赖目录的引用。
+- 用 Playwright 驱动本机 Chrome **149.0.7827.156** 打开本地静态构建，8 个场景均完成加载检查。额外操作独立合成输入控件：更改 DSL 后保留已输入值；输入未闭合标签后保留最后有效预览；三层 20 项循环触发消息级展开预算，显示错误而不展开 `leaf`；390×844 下任务表单页的 `scrollWidth` 与 `innerWidth` 均为 390。上述浏览器流程未收到 `pageerror`。
+
+本轮浏览器检查是本地冒烟验证，没有重做下方历史记录中的所有游戏 / 画板操作，也未在真实 DeepSeek 账号或业务宿主中验证。JS DOM / 自动化测试、静态构建冒烟与真实宿主验收分别记录；接入路线见 [Roadmap](../ROADMAP.md)。
+
+## 历史自动化记录
+
+2026-10-30，在 Node.js 26.12.1 / npm 11.20.0 下执行 `npm test`：100 项通过，0 失败；`npm run typecheck` 与 `npm run build` 均成功。新增回归覆盖嵌套循环的消息级展开预算、条件和循环的深度限制、长代码围栏与站点代码块隔离、非法 AST 校验、持续解析失败后的原文恢复，以及只读全局 `navigator` 的测试环境兼容。既有交互样例、流式解析、宿主隔离、媒体、Muse、dsh 与扩展测试均通过。
+
+## 历史实际浏览器记录
 
 在 Codex 内置浏览器打开本地构建版，并以真实页面操作验证：
 
@@ -19,4 +30,6 @@
 
 ## 环境限制
 
-当前机器的外部 npm 注册表 DNS 不可达；`node_modules` 是指向本机已有依赖目录的临时符号链接。`npm install` 在干净机器上的完整重现尚未验证，项目也未生成 lockfile。Library 字节级 materialization 在传输阶段失败，但通过 Library 全文只读接口取得资料并保留了相应身份和必要子集。
+早期验证曾受 npm DNS 和本机共享依赖限制。2026-10-30 已对齐 Cordis / tsx 的 peer 依赖，更新 Vite / esbuild 并生成 lockfile；普通 `npm install` 和独立临时目录中的 `npm ci` 均成功，安装审计报告为 0 漏洞。此记录不代表已覆盖所有 Node.js 版本或真实 DeepSeek 账号页面。
+
+早期资料获取时，Library 字节级 materialization 在传输阶段失败，但通过 Library 全文只读接口取得资料并保留了相应身份和必要子集。
