@@ -7572,7 +7572,7 @@ function resolveWorkspacePath(cwd, path) {
   if (isAbsoluteWorkspacePath(path)) return path;
   if (cwd === void 0 || cwd === "") return path;
   const separator = isWindowsStylePath(cwd) && cwd.includes("\\") ? "\\" : "/";
-  return `${cwd.replace(/[/\\]+$/, "")}${separator}${path.replace(/^[/\\]+/, "")}`;
+  return `${cwd.replace(/[/\\]+$/, "")}${separator}${path.replace(/^(?:\.?[/\\])+/, "")}`;
 }
 function fileMediaUrl(base, path) {
   if (!/^https?:/u.test(base) && !base.startsWith("dsh-app://app/") || !isAbsoluteWorkspacePath(path) || /^[/\\]{2}/u.test(path) || /[\u0000-\u001f\u007f]/u.test(path)) return void 0;
@@ -7758,7 +7758,7 @@ function ModeButton({ form }) {
   const enabled = state.status === "ready" && state.value?.enabled === true;
   const [pending, setPending] = (0, import_react8.useState)(false);
   const [error, setError] = (0, import_react8.useState)(false);
-  const available = state.status === "ready" && state.writable && state.mode === "host";
+  const available = state.status === "ready" && state.writable;
   const toggle = async () => {
     if (!available || pending) return;
     setPending(true);
@@ -7799,6 +7799,7 @@ function apply(ctx) {
   ctx.slots.inject("conversation.chat.node", () => ctx.slots.register({
     name: "conversation.chat.node",
     key: "assistant-step",
+    priority: -10,
     locale: "chat"
   }, AssistantWithMode));
   ctx.slots.inject("conversation.input.left", () => ctx.slots.register({

@@ -1,12 +1,12 @@
 # Open Intelligent UI for DeepSeek Harness Web / Desktop
 
-This package adds IUI v0.1 to assistant messages in the **DSH Web and Desktop profiles**. It uses DSH's system prompt section, the `conversation.input.left` composer slot, the Host settings form, and keyed `conversation.chat.node` slot; it does not change the conversation transport. Ordinary Markdown remains in the reply, and IUI roots render in place when enabled. The Desktop shell loads the plugin's `web` client bundle through its own carrier. The integration was built against `@deepseek-ai/dsh` `0.2.0-rc.2`. See the [shared capability guide](../../docs/CAPABILITIES.zh-CN.md) and [component matrix](../../docs/COMPATIBILITY.zh-CN.md); a registry name alone is not a host capability.
+This package adds IUI v0.1 to assistant messages in the **DSH Web and Desktop profiles**. It uses DSH's system prompt section, the `conversation.input.left` composer slot, the Host settings form, and keyed `conversation.chat.node` slot; it does not change the conversation transport. Ordinary Markdown remains in the reply, and IUI roots render in place when enabled. The Desktop shell loads the plugin's `web` client bundle through its own carrier. This checkout targets `@deepseek-ai/dsh` `0.2.2-rc.5`. See the [shared capability guide](../../docs/CAPABILITIES.zh-CN.md) and [component matrix](../../docs/COMPATIBILITY.zh-CN.md); a registry name alone is not a host capability.
 
 ## Intelligent UI switch
 
 The **智能 UI** button sits in the composer toolbar next to DSH's native controls. It uses the plugin's live Host setting (`open-intelligent-ui.enabled`), shared by Web and Desktop profiles only when each profile points to the same Host settings document. The default is off. On enables both the extra system-prompt section and IUI rendering; off removes the section from the assembled prompt and displays every existing reply as its original Markdown, including any IUI markup. Sending a message does not reset the setting. The button stays disabled if the Host settings form cannot be read or saved, so the UI cannot claim a mode the Host has not accepted.
 
-This checkout is a development build. The separately installed npm `0.1.0` package is unchanged until a later authorized release and installation.
+The separately published npm `0.1.0` package requires DSH `0.2.0-rc.2` and cannot be installed on `0.2.2-rc.5`. For `0.2.2-rc.5` use a local checkout build, not a version exemption. Canvas Workspace has a separate render-only switch for existing IUI; it does not enable this adapter or its prompt guidance.
 
 ## Build and install from this checkout
 
@@ -57,7 +57,7 @@ Expected: Markdown above and below the card remains visible; the card appears wh
 
 The React renderer handles the [46 local tag names and their documented subset behavior](../../docs/COMPATIBILITY.zh-CN.md): text and layout, form controls, basic `Chart`, raw-text `CodeBlock`, and the image subset above. The parser also understands declarations, component expressions, `{#if}` and `{#each}`. Relative image paths need a session cwd; absolute raster paths work without one. `dsh-resource://file/absolute/...` is supported, while session-scoped file addresses are rejected because this renderer slot does not supply a session id for verification. Other host-class tags remain unconfigured: no `AppBlock` authorization, file/citation browsing, chat submission, or local-system action. No model-provided JS or shell command is run. Each DSH text block has its own IUI document and state; state is local to the mounted client and is not stored in the dsh session log. DSH's separate image and tool lifecycle blocks remain handled by DSH. The replacement assistant renderer displays reasoning in a simple disclosure element, so its presentation can differ from DSH's built-in renderer.
 
-The Web profile's message renderer and local interactions have automated tests. Web and Desktop profile activation and UI appearance were checked on the local `0.2.0-rc.2` installation; broad operating-system and dsh-version compatibility has not been established. In particular, a card labelled “volume” only changes its own state: there is currently no RPC from a card to the Host's macOS volume control.
+The Web profile was verified on `0.2.2-rc.5` with a synthetic saved reply in an isolated browser profile: the switch persisted across reloads, Markdown stayed visible, a button updated the card locally, and switching off restored the original reply. The automated tests also cover streaming updates and prompt guidance. No live model or Desktop session was used for this compatibility pass. In particular, a card labelled “volume” only changes its own state: there is currently no RPC from a card to the Host's macOS volume control.
 
 ## Development
 
@@ -66,6 +66,6 @@ npm run typecheck
 npm test
 ```
 
-The DSH packages used for TypeScript declarations are supplied by the local DSH installation during development. The browser output is a CJS module wrapped in DSH's `window.__ModuleLoader__.load()` handoff. React and DSH's UI primitives remain external to use the Web shell's copies. Rebuild before installing after source edits.
+The DSH packages used for TypeScript declarations are installed from the repository lockfile with `npm ci`. The browser output is a CJS module wrapped in DSH's `window.__ModuleLoader__.load()` handoff. React and DSH's UI primitives remain external to use the Web shell's copies. Rebuild before installing after source edits.
 
-The first-release candidate is `open-intelligent-ui-dsh-plugin@0.1.0` under MIT. The npm package includes its [license](LICENSE) and [Acorn notice](THIRD_PARTY_NOTICES.md); `publishConfig` pins the public npmjs.org registry. The name's availability and publisher access still need an authenticated registry check when network access works. Inspect a fresh tarball before release. Publishing requires a separately authorized npmjs.org identity: do not put npm credentials in this repository or send tokens in chat. A public repository can add the `dsh-plugin` GitHub topic for discovery.
+The separately published package is `open-intelligent-ui-dsh-plugin` under MIT. The npm package includes its [license](LICENSE) and [Acorn notice](THIRD_PARTY_NOTICES.md); `publishConfig` pins the public npmjs.org registry. Inspect a fresh tarball before release. Publishing requires a separately authorized npmjs.org identity: do not put npm credentials in this repository or send tokens in chat. A public repository can add the `dsh-plugin` GitHub topic for discovery.
