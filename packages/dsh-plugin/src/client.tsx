@@ -142,7 +142,7 @@ function ModeButton({ form }: { form: ConfigForm<Mode> }) {
   const enabled = state.status === 'ready' && state.value?.enabled === true;
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(false);
-  const available = state.status === 'ready' && state.writable && state.mode === 'host';
+  const available = state.status === 'ready' && state.writable;
   const toggle = async () => {
     if (!available || pending) return;
     setPending(true);
@@ -169,6 +169,7 @@ export function apply(ctx: Context): void {
   ctx.slots.inject('conversation.chat.node', () => ctx.slots.register({
     name: 'conversation.chat.node',
     key: 'assistant-step',
+    priority: -10,
     locale: 'chat',
   }, AssistantWithMode));
   ctx.slots.inject('conversation.input.left', () => ctx.slots.register({

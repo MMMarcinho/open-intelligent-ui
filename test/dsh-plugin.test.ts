@@ -73,7 +73,7 @@ test('browser composer mode controls rendering and persists across assistant upd
       : require(name));
     let renderer: React.ComponentType<Record<string, unknown>> | undefined;
     let button: React.ComponentType<Record<string, unknown>> | undefined;
-    let snapshot = { status: 'ready', value: { enabled: false }, writable: true, mode: 'host' };
+    let snapshot = { status: 'ready', value: { enabled: false }, writable: true };
     const listeners = new Set<() => void>();
     const form = {
       getSnapshot: () => snapshot,
@@ -87,9 +87,10 @@ test('browser composer mode controls rendering and persists across assistant upd
     };
     plugin.apply({ slots: {
       inject(_key: string, callback: () => void) { callback(); return () => {}; },
-      register(options: { name: string; key?: string }, component: typeof renderer) {
+      register(options: { name: string; key?: string; priority?: number }, component: typeof renderer) {
         if (options.name === 'conversation.chat.node') {
           assert.equal(options.key, 'assistant-step');
+          assert.ok((options.priority ?? 0) < 0, 'shadow the native renderer without reusing priority 0');
           renderer = component;
         } else if (options.name === 'conversation.input.left') button = component;
         else assert.fail(`unexpected slot ${options.name}`);
