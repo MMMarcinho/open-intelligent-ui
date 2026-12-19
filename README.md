@@ -103,3 +103,5 @@ export function Demo() {
 - [模型提示词与 token 预算](docs/MODEL_PROMPT.zh-CN.md) · [本地验证记录](docs/VERIFICATION.zh-CN.md)
 
 两张配图均为仓库内可维护的 SVG 示意，不是浏览器截图。
+
+宿主可通过 [AppBlock 逐次源码确认](docs/APPBLOCK.zh-CN.md) 运行自包含的生成式 HTML，默认关闭。工作台仍只允许已审阅样本。

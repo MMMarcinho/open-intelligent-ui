@@ -14,6 +14,12 @@
 
 `UIRenderer` 的 AppBlock 组件默认不创建 iframe。用户点击“运行”后才调用 `HostAdapter.authorizeAppBlock`；工作台适配器仅接受与上述两段声明内容及身份精确相同的请求。编辑原文后不会自动执行，修改后的源码也无法通过当前适配器。运行、停止、重启按钮分别创建、销毁、重新创建 iframe；普通消息更新不使未审阅脚本执行。没有账号、站点或网络桥接，也没有父窗口 `postMessage` 接收器。
 
+## 宿主可选的生成式 HTML
+
+宿主可提供 `reviewGeneratedAppBlock(request): Promise<boolean>`。仅在没有 `authorizeAppBlock` 时启用，已有预审策略优先，拒绝后不降级。用户点击后，宿主必须把 request.html 当纯文本展示，明确提示脚本来源和风险，取消或关闭返回 false。只有同一份请求得到 true 才创建 iframe。不可配置为自动批准。停止后再次运行需重新确认，重启只复用本次已确认的原文，修改内容销毁旧实例。
+
+输入是最多 32,000 UTF-8 字节的自包含 HTML 片段，可用内联样式、脚本、SVG 与 Canvas。结束标签单独占行。该路径使用浅色基础样式，不加载游戏样式。不支持外部依赖、链接、表单或宿主操作。静态规则仅作输入预检，无法分析任意脚本行为。不要嵌入机密，不要在不信任生成内容时批准运行。沙箱无法提供资源配额，也不保证阻断脚本对自身页面的导航。宿主须拒绝来自此 iframe 的特权消息。
+
 ## 沙箱边界
 
 iframe 使用 `sandbox="allow-scripts"`，不含 `allow-same-origin`、弹窗、表单或顶部导航授权；`referrerPolicy="no-referrer"`。`srcDoc` 在应用正文前设置 CSP：`default-src 'none'`，`connect-src 'none'`，禁止外链脚本、字体、媒体、worker、子框架、表单等；只允许隔离文档内的 inline script/style 和 data 图片。宿主还检查内容大小与外链标签。`--viz-*` 变量和少量 Tailwind 风格类由本项目内联 CSS 提供，不依赖 CDN，**不是已知的 GPT 内部样式实现**。

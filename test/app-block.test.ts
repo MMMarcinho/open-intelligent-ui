@@ -72,3 +72,19 @@ test('游戏核心：碰撞、旋转、连续消行与顶部补空行',()=>{
   assert.ok(board[0].every(v=>v===-1));assert.ok(board[1].every(v=>v===-1));
   assert.equal(board[7][4],2);
 });
+
+test('生成式 AppBlock 保留脚本在沙箱文档内，首次渲染不调用宿主',async()=>{
+  const {generatedAppDocument}=await import('../ui/components/media/app-block/sandbox');
+  const html='<button>下一步</button><script>document.querySelector("button").onclick=()=>{}</script>';
+  const page=generatedAppDocument(html);
+  assert.ok(page.indexOf(appBlockCsp)>=0 && page.indexOf(appBlockCsp)<page.indexOf(html));
+  assert.doesNotMatch(page,/tetris-root/);
+  for(const invalid of ['', '例'.repeat(11000),'<meta http-equiv="refresh">','<script src="/app.js"></script>','<iframe></iframe>','<form></form>','<a href="/">跳转</a>']){
+    assert.throws(()=>generatedAppDocument(invalid));
+  }
+  let calls=0;
+  const markup=renderToStaticMarkup(React.createElement(AppBlock,{request:{messageId:'m',id:'new',html},adapter:{reviewGeneratedAppBlock:async()=>{calls++;return true;}}}));
+  assert.equal(calls,0);
+  assert.match(markup,/查看源码并运行/);
+  assert.doesNotMatch(markup,/<iframe|<script>/);
+});

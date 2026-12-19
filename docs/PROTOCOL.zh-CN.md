@@ -47,6 +47,6 @@
 
 `services/site-adapter.ts` 定义站点适配器及消息正文合同，`services/adapter-registry.ts` 注册多站点适配器，`services/reply-coordinator.ts` 管理 DOM 观察、去重、实例与恢复；`services/reply-view.tsx` 独立装配 React 渲染。DeepSeek 的 DOM 识别与富文本还原仅在 `services/adapters/deepseek.ts`。当前 Chrome MV3 扩展只基于保存页静态证据适配 DeepSeek，尚未在真实账号页面验证；`services/interception.ts` 仍是未配置的请求拦截合同。每条有效回复使用独立运行时，完整更新保留状态，重新生成与会话切换重建实例。细节见 [DeepSeek 扩展验证记录](DEEPSEEK_EXTENSION.zh-CN.md)。
 
-`AppBlock`、`CodeBlock`、`WritingBlock` 可携带不递归的 `rawContent` 字符串；其结束标签须独占一行。`CodeBlock` 只按原文展示，`WritingBlock` 默认待宿主接入。`AppBlock` 需要用户点击后由 `HostAdapter.authorizeAppBlock` 返回已审阅 HTML；默认没有适配器时不创建 iframe。本地两份样本、CSP 和剩余安全边界见 [AppBlock 说明](APPBLOCK.zh-CN.md)。
+`AppBlock`、`CodeBlock`、`WritingBlock` 可携带不递归的 `rawContent` 字符串；其结束标签须独占一行。`CodeBlock` 只按原文展示，`WritingBlock` 默认待宿主接入。`AppBlock` 需要用户点击后由 `HostAdapter.authorizeAppBlock` 返回已审阅 HTML；没有预审适配器的宿主可显式提供 reviewGeneratedAppBlock 逐次展示源码并征求用户同意。两者都未配置时不创建 iframe。本地两份样本、CSP 和剩余安全边界见 [AppBlock 说明](APPBLOCK.zh-CN.md)。
 
 模型提供的 URL 只接受绝对 http(s)，拒绝 `javascript:`、`data:`、`blob:` 和相对地址。受信任的图片宿主可以返回构建时打包的 PNG data URL；模型无法把任意 data URL 直接变成图片。模型的任意 `svg` 标记不渲染；图表和固定图标内部生成受控 SVG。颜色/尺寸属性限于白名单语义值或严格格式；主题覆盖另有校验。React 不使用 `dangerouslySetInnerHTML`。

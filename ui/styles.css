@@ -172,3 +172,5 @@
   .iui-segments{flex-wrap:wrap;border-radius:16px}
   .iui-segments button{flex:1 1 auto}
 }
+.iui-app-block.is-generated iframe{height:420px;background:white}
+.iui-app-block.is-generated .iui-app-block-head{flex-wrap:wrap}
