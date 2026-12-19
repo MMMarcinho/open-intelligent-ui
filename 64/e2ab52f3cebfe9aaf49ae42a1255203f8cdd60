@@ -1,0 +1,33 @@
+README.md
+  s_7d540839bf32eb::t_89dd5c68a49084 106-107
+docs/APPBLOCK.zh-CN.md
+  s_7d540839bf32eb::t_dba54051d4b36d 17-22
+docs/PROTOCOL.zh-CN.md
+  s_7d540839bf32eb::t_118d67ac6dc335 50
+protocol/types.ts
+  s_7d540839bf32eb::t_89d249db6b03c0 20-21
+test/app-block.test.ts
+  s_7d540839bf32eb::t_243e36661fab09 75-90
+ui/components/media/app-block/AppBlock.tsx
+  s_7d540839bf32eb::t_567f10c9c87f58 1,3,6,9-15,17-18,20,23-24,26-42,47-49
+ui/components/media/app-block/sandbox.ts
+  s_7d540839bf32eb::t_0bd0b12312be74 25-52
+ui/styles.css
+  s_7d540839bf32eb::t_9bc2d9250cd422 175-176
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "64e2ab52f3cebfe9aaf49ae42a1255203f8cdd60",
+  "prompts": {},
+  "sessions": {
+    "s_7d540839bf32eb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28f52-b4e8-7be0-84d9-05ffc9effc1b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "MMMarcinho <3180103523@zju.edu.cn>"
+    }
+  }
+}
