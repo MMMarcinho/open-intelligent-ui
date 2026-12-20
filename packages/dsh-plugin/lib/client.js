@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: "@open-intelligent-ui/dsh-plugin",
+  id: "open-intelligent-ui-dsh-plugin",
   factory: (require) => {
     const module = { exports: {} };
     const exports = module.exports;

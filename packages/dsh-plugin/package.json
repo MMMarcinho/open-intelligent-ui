@@ -1,5 +1,5 @@
 {
-  "name": "@open-intelligent-ui/dsh-plugin",
+  "name": "open-intelligent-ui-dsh-plugin",
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",

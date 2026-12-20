@@ -21,12 +21,10 @@ dsh web
 
 For Desktop, substitute `desktop` for `web` in the install and config-check commands, then launch your normal Desktop profile. The config dump should contain an `open-intelligent-ui` row. `dsh plugin add` links a local directory and appends its `dsh.bundle` to that profile; the package's `cordis.patch.yml` inserts its host row, and `dsh.client` loads the UI half. If `dsh` is already running, open a new session after installing. The terminal/TUI profile has no assistant-message card renderer from this package.
 
-If the legacy npm package is already installed in this profile, remove it with `dsh plugin --profile web remove open-intelligent-ui-dsh-plugin` before adding the scoped package. Do not install both in one profile: they share the same plugin row and setting.
-
-To remove the scoped package:
+To remove it:
 
 ```sh
-dsh plugin --profile web remove @open-intelligent-ui/dsh-plugin
+dsh plugin --profile web remove open-intelligent-ui-dsh-plugin
 ```
 
 ## Try it
@@ -70,4 +68,4 @@ npm test
 
 The DSH packages used for TypeScript declarations are installed from the repository lockfile with `npm ci`. The browser output is a CJS module wrapped in DSH's `window.__ModuleLoader__.load()` handoff. React and DSH's UI primitives remain external to use the Web shell's copies. Rebuild before installing after source edits.
 
-The legacy npm package is `open-intelligent-ui-dsh-plugin` under MIT. The scoped workspace is not published. Its packable artifact includes its [license](LICENSE) and [Acorn notice](THIRD_PARTY_NOTICES.md); `publishConfig` pins the public npmjs.org registry. Inspect a fresh tarball before release. Publishing requires a separately authorized npmjs.org identity: do not put npm credentials in this repository or send tokens in chat. A public repository can add the `dsh-plugin` GitHub topic for discovery.
+The package keeps the published name `open-intelligent-ui-dsh-plugin` under MIT. Its packable artifact includes its [license](LICENSE) and [Acorn notice](THIRD_PARTY_NOTICES.md); `publishConfig` pins the public npmjs.org registry. Inspect a fresh tarball before release. Publishing requires a separately authorized npmjs.org identity: do not put npm credentials in this repository or send tokens in chat. A public repository can add the `dsh-plugin` GitHub topic for discovery.

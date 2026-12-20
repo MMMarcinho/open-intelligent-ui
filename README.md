@@ -58,7 +58,7 @@ npm run build       # 库、JSON Schema 和静态演示
 | `@open-intelligent-ui/core` | DSL 解析、AST 校验、Schema、受限运行时和宿主接口，不依赖 React | ESM + 类型声明 |
 | `@open-intelligent-ui/react` | React 渲染 SDK、组件、主题和样式，依赖 core | ESM + 类型声明 + CSS |
 | `@open-intelligent-ui/chrome-extension` | Chrome 宿主和 DeepSeek 网页接线 | 可加载的 MV3 目录，不通过 npm 安装 |
-| `@open-intelligent-ui/dsh-plugin` | DSH Web / Desktop 宿主接线 | Host 与浏览器双入口插件 |
+| `open-intelligent-ui-dsh-plugin` | DSH Web / Desktop 宿主接线 | Host 与浏览器双入口插件 |
 | `@open-intelligent-ui/muse-app-adapter` | Muse 的编译和状态桥 | 私有工作区，保留原有导出 |
 
 通用宿主辅助代码暂留在 `services/`，不作为 SDK 的公开 API。下面是应用里组合解析器与 React SDK 的方式：
@@ -78,7 +78,7 @@ export function Demo() {
 }
 ```
 
-从本仓库运行 `npm ci` 和 `npm run build` 可获得各工作区产物。旧的 `open-intelligent-ui/protocol`、`open-intelligent-ui/react-ui` 和 `open-intelligent-ui/styles.css` 导出仍可用。以上新名称未发布到 npm；本次不改外部宿主或 vendor 快照。具体打包方式见[工作区说明](docs/PACKAGES.md)。主题 token 的可覆盖范围见[主题说明](docs/THEMES.zh-CN.md)。
+从本仓库运行 `npm ci` 和 `npm run build` 可获得各工作区产物。旧的 `open-intelligent-ui/protocol`、`open-intelligent-ui/react-ui` 和 `open-intelligent-ui/styles.css` 导出仍可用。新 SDK 名称未发布到 npm；DSH 插件沿用原 npm 包名；本次不改外部宿主或 vendor 快照。具体打包方式见[工作区说明](docs/PACKAGES.md)。主题 token 的可覆盖范围见[主题说明](docs/THEMES.zh-CN.md)。
 
 ## 能力与限制
 
