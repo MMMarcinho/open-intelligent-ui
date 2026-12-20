@@ -6,11 +6,11 @@ import type { MessageImageLoader } from '@deepseek-ai/dsh-client-ui-conversation
 import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client';
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client';
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client';
-import { Runtime } from '../../../protocol/index.js';
-import { UIRenderer } from '../../../ui/renderer/Renderer.js';
+import { Runtime } from '@open-intelligent-ui/core';
+import { UIRenderer } from '@open-intelligent-ui/react';
 import { splitReply } from './segments.js';
 import { createDshMediaAdapter } from './media.js';
-import styles from '../../../ui/styles.css';
+import styles from '@open-intelligent-ui/react/styles.css';
 
 export const inject = ['slots', 'configForms'];
 type Mode = { enabled: boolean };

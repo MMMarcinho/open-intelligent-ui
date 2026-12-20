@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs';
-import { registry } from '../protocol/registry.js';
+import { registry } from '../packages/core/src/registry.js';
 import { categories, categoryOf, coverageComplete, hintFor } from './gallery-data.js';
 if(!coverageComplete)throw new Error('组件注册表与展示目录不一致');
 const status={local:'本地可用',host:'需宿主能力',unsupported:'未支持'};

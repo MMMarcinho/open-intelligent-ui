@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { parseDsl, StreamParser } from '../protocol';
-import { appBlockCsp, isolatedAppDocument, validApprovedAppHtml } from '../ui/components/media/app-block/sandbox';
-import { tetrisHit, tetrisRotate, tetrisClearLines } from '../ui/components/media/app-block/tetris-core';
+import { parseDsl, StreamParser } from '../packages/core/src';
+import { appBlockCsp, isolatedAppDocument, validApprovedAppHtml } from '../packages/react/src/components/media/app-block/sandbox';
+import { tetrisHit, tetrisRotate, tetrisClearLines } from '../packages/react/src/components/media/app-block/tetris-core';
 
-const {AppBlock}=await import(new URL('../dist/lib/packages/react-ui/index.js',import.meta.url).href);
+const {AppBlock}=await import(new URL('../dist/lib/packages/react/src/index.js',import.meta.url).href);
 
 const tetris=readFileSync(new URL('./fixtures/tetris-appblock.captured.txt',import.meta.url),'utf8').trimEnd();
 const paint=readFileSync(new URL('./fixtures/paint-appblock.declared.txt',import.meta.url),'utf8').trimEnd();
@@ -74,7 +74,7 @@ test('游戏核心：碰撞、旋转、连续消行与顶部补空行',()=>{
 });
 
 test('生成式 AppBlock 保留脚本在沙箱文档内，首次渲染不调用宿主',async()=>{
-  const {generatedAppDocument}=await import('../ui/components/media/app-block/sandbox');
+  const {generatedAppDocument}=await import('../packages/react/src/components/media/app-block/sandbox');
   const html='<button>下一步</button><script>document.querySelector("button").onclick=()=>{}</script>';
   const page=generatedAppDocument(html);
   assert.ok(page.indexOf(appBlockCsp)>=0 && page.indexOf(appBlockCsp)<page.indexOf(html));

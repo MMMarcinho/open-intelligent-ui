@@ -6,34 +6,34 @@
   "type": "module",
   "exports": {
     "./protocol": {
-      "types": "./dist/lib/protocol/index.d.ts",
-      "import": "./dist/lib/protocol/index.js"
+      "types": "./dist/lib/compat/core.d.ts",
+      "import": "./dist/lib/compat/core.js"
     },
     "./react-ui": {
-      "types": "./dist/lib/packages/react-ui/index.d.ts",
-      "import": "./dist/lib/packages/react-ui/index.js"
+      "types": "./dist/lib/compat/react.d.ts",
+      "import": "./dist/lib/compat/react.js"
     },
     "./muse-app-adapter": {
       "types": "./dist/lib/packages/muse-app-adapter/index.d.ts",
       "import": "./dist/lib/packages/muse-app-adapter/index.js"
     },
-    "./styles.css": "./ui/styles.css"
+    "./styles.css": "./packages/react/src/styles.css"
   },
   "scripts": {
     "dev": "vite --configLoader runner --host 127.0.0.1",
     "build": "npm run build:lib && npm run schema && npm run build:playground && npm run build:extension && npm run build:dsh-plugin",
-    "build:lib": "rm -rf dist/lib && tsc -p tsconfig.build.json",
+    "build:lib": "rm -rf dist/lib && tsc -p tsconfig.build.json && node scripts/stage-packages.mjs",
     "build:playground": "vite build --configLoader runner",
-    "build:extension": "node packages/chrome-extension/build.mjs",
-    "build:dsh-plugin": "node packages/dsh-plugin/build.mjs",
+    "build:extension": "npm run build --workspace @open-intelligent-ui/chrome-extension",
+    "build:dsh-plugin": "npm run build --workspace @open-intelligent-ui/dsh-plugin",
     "verify:deepseek-snapshot": "npm run build:lib && node test/verify-deepseek-snapshot.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build:lib && npm run build:dsh-plugin && tsx --test test/*.test.ts",
-    "schema": "tsx protocol/export-schema.ts",
-    "gallery:coverage": "tsx test/export-gallery-coverage.ts"
+    "test": "npm run build:lib && npm run build:dsh-plugin && node --import tsx --test test/*.test.ts test/workspaces.test.mjs",
+    "schema": "node --import tsx packages/core/src/export-schema.ts",
+    "gallery:coverage": "node --import tsx test/export-gallery-coverage.ts",
+    "test:packages": "npm run build:lib && node --test test/workspaces.test.mjs"
   },
   "dependencies": {
-    "acorn": "8.18.0",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
@@ -54,5 +54,12 @@
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vite": "7.3.7"
-  }
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/react",
+    "packages/chrome-extension",
+    "packages/dsh-plugin",
+    "packages/muse-app-adapter"
+  ]
 }

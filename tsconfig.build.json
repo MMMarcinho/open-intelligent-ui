@@ -6,10 +6,15 @@
     "outDir": "dist/lib",
     "declaration": true
   },
-  "include": ["protocol", "ui", "services", "packages"],
+  "include": [
+    "services",
+    "packages"
+  ],
   "exclude": [
-    "protocol/export-schema.ts",
+    "packages/core/src/export-schema.ts",
     "packages/muse-app-adapter/examples/build-token-calculator.ts",
-    "packages/muse-app-adapter/theme/export-css.ts"
+    "packages/muse-app-adapter/theme/export-css.ts",
+    "packages/core/dist",
+    "packages/react/dist"
   ]
 }

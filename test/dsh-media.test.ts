@@ -42,7 +42,7 @@ test('DSH images reject searches, unsafe schemes, foreign message ids and unknow
 });
 
 test('late image results cannot replace a new message, and only native attachments may use blob URLs', async () => {
-  const { AsyncImage } = await import(new URL('../dist/lib/packages/react-ui/index.js', import.meta.url).href);
+  const { AsyncImage } = await import(new URL('../dist/lib/packages/react/src/index.js', import.meta.url).href);
   const dom = new JSDOM('<!doctype html><body><div id="mount"></div></body>', { url: 'http://localhost/' });
   const previous = { window: globalThis.window, document: globalThis.document, IS_REACT_ACT_ENVIRONMENT: (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT };
   Object.assign(globalThis, { window: dom.window, document: dom.window.document, IS_REACT_ACT_ENVIRONMENT: true });

@@ -28,7 +28,7 @@ iframe 使用 `sandbox="allow-scripts"`，不含 `allow-same-origin`、弹窗、
 
 ## 对样本做的改动
 
-游戏沿用原始 HTML、Canvas 绘制、键盘和指针事件、7-bag、计分、暂停与重开。为可测试性，碰撞、旋转和消行三个函数被本地等价纯函数替换；[函数源码](../ui/components/media/app-block/tetris-core.ts)由宿主内联进隔离文档。其余游戏逻辑未宣称逐字不变。画板声明的 `resize()` 在 iframe 初始布局前可能得到 0×0 画布，使绘制无法继续；宿主改为下一帧与 ResizeObserver 触发，并跳过零尺寸/空旧画布。所有改动在[审阅适配器](../test/playground/reviewed-apps.ts)中明确记录，左侧仍展示用户给的声明文本。
+游戏沿用原始 HTML、Canvas 绘制、键盘和指针事件、7-bag、计分、暂停与重开。为可测试性，碰撞、旋转和消行三个函数被本地等价纯函数替换；[函数源码](../packages/react/src/components/media/app-block/tetris-core.ts)由宿主内联进隔离文档。其余游戏逻辑未宣称逐字不变。画板声明的 `resize()` 在 iframe 初始布局前可能得到 0×0 画布，使绘制无法继续；宿主改为下一帧与 ResizeObserver 触发，并跳过零尺寸/空旧画布。所有改动在[审阅适配器](../test/playground/reviewed-apps.ts)中明确记录，左侧仍展示用户给的声明文本。
 
 ## 运行与验证
 

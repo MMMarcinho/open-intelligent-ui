@@ -1,4 +1,4 @@
-import { parseDsl, parseDslPreview, Runtime, SafeEvaluator, RenderBudget, type Document as ProtocolDocument, type Node as ProtocolNode } from '../protocol/index.js';
+import { parseDsl, parseDslPreview, Runtime, SafeEvaluator, RenderBudget, type Document as ProtocolDocument, type Node as ProtocolNode } from '@open-intelligent-ui/core';
 import type { SiteAdapter, SiteMessage } from './site-adapter.js';
 import { SiteAdapterRegistry } from './adapter-registry.js';
 

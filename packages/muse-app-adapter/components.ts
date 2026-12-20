@@ -9,7 +9,7 @@
  * - value={ident} 绑定显示状态,onChange 按声明的 setter 映射接线。
  * - button 的 onClick 只接受白名单形状,其他一律降级为禁用按钮 + warning。
  */
-import type { Node as AstNode, Attribute } from '../../protocol/types.js';
+import type { Node as AstNode, Attribute } from '@open-intelligent-ui/core';
 import { parseExpressionAt } from 'acorn';
 import { evalNode, parseExpr } from './expr.js';
 

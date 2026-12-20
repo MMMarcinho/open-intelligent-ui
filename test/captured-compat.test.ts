@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { decodeCapturedText, parseDsl, registry, Runtime, type Document, type Node } from '../protocol';
+import { decodeCapturedText, parseDsl, registry, Runtime, type Document, type Node } from '../packages/core/src';
 // Exercise the package's emitted ESM entry; this old local tsx loader cannot resolve .js specifiers to .tsx sources.
-const builtEntry=new URL('../dist/lib/packages/react-ui/index.js',import.meta.url).href;
+const builtEntry=new URL('../dist/lib/packages/react/src/index.js',import.meta.url).href;
 const builtUi=await import(builtEntry);
 const { UIRenderer }=builtUi;
 

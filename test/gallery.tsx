@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { registry, Runtime } from '../protocol';
-import { UIRenderer, ThemeProvider, type ThemeName, type ThemeMode } from '../packages/react-ui';
+import { registry, Runtime } from '../packages/core/src';
+import { UIRenderer, ThemeProvider, type ThemeName, type ThemeMode } from '@open-intelligent-ui/react';
 import { categories, categoryOf, coverageComplete, galleryDocument, hintFor, usageFor, type GalleryVariant } from './gallery-data';
-import '../ui/styles.css';
+import '@open-intelligent-ui/react/styles.css';
 import './gallery.css';
 
 const statusLabel={local:'本地可用',host:'需宿主能力',unsupported:'未支持'};

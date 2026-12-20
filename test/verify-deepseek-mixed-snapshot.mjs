@@ -47,7 +47,7 @@ assert.ok(parts.regions.some(region => region.kind === 'ui' && region.start > 0)
 assert.ok(extracted.text.slice(0, parts.regions.find(region => region.kind === 'ui').start).trim());
 const registry = new SiteAdapterRegistry(); registry.register(adapter);
 const coordinator = new ReplyCoordinator(replay.window.document, registry,
-  createReactReplyView(readFileSync(resolve(root, 'ui/styles.css'), 'utf8')), 0);
+  createReactReplyView(readFileSync(resolve(root, 'packages/react/src/styles.css'), 'utf8')), 0);
 try {
   coordinator.start();
   await new Promise(resolve => setTimeout(resolve, 80));

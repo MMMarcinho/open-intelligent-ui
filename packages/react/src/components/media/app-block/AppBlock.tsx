@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import type { AppBlockRequest, HostAdapter } from '../../../../protocol/types.js';
+import type { AppBlockRequest, HostAdapter } from '@open-intelligent-ui/core';
 import { generatedAppDocument, generatedAppIssue, isolatedAppDocument } from './sandbox.js';
 
 type Props={request:AppBlockRequest;adapter:HostAdapter};

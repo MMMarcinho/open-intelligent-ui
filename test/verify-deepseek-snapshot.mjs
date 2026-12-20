@@ -42,7 +42,7 @@ const { SiteAdapterRegistry } = await fromBuild('services/adapter-registry.js');
 const { DeepSeekAdapter } = await fromBuild('services/adapters/deepseek.js');
 const { ReplyCoordinator, parseReply } = await fromBuild('services/reply-coordinator.js');
 const { createReactReplyView } = await fromBuild('services/reply-view.js');
-const { Runtime } = await fromBuild('protocol/runtime.js');
+const { Runtime } = await fromBuild('packages/core/src/runtime.js');
 const adapter = new DeepSeekAdapter();
 const extracted = adapter.readMessage(message, new URL(replay.window.location.href));
 assert.ok(extracted, 'Adapter did not recognize the saved message structure');
@@ -79,7 +79,7 @@ assert.ok(firstSlider > firstPreviewAt, 'Saved reply must contain a slider after
 const sliderEnd = extracted.text.indexOf('/>', firstSlider) + 2;
 assert.ok(sliderEnd > firstSlider && sliderEnd < finalCloseAt);
 const savedNodes = [...body.childNodes].map(node => node.cloneNode(true));
-const createView = createReactReplyView(readFileSync(resolve(root, 'ui/styles.css'), 'utf8'));
+const createView = createReactReplyView(readFileSync(resolve(root, 'packages/react/src/styles.css'), 'utf8'));
 const streamCoordinator = new ReplyCoordinator(replay.window.document, registry, createView, 0);
 try {
   body.textContent = '';
@@ -119,7 +119,7 @@ try {
   assert.equal(replay.window.document.querySelector('[data-iui-preview]')?.shadowRoot, streamShadow);
   assert.match(streamShadow.querySelector('.iui-root').textContent, /\$760(?!\d)/);
 } finally { streamCoordinator.stop(); }
-const coordinator = new ReplyCoordinator(replay.window.document, registry, createReactReplyView(readFileSync(resolve(root, 'ui/styles.css'), 'utf8')), 0);
+const coordinator = new ReplyCoordinator(replay.window.document, registry, createReactReplyView(readFileSync(resolve(root, 'packages/react/src/styles.css'), 'utf8')), 0);
 try {
   coordinator.start();
   await new Promise(resolve => setTimeout(resolve, 60));

@@ -1,7 +1,7 @@
 import captured from '../fixtures/tetris-appblock.captured.txt?raw';
 import painted from '../fixtures/paint-appblock.declared.txt?raw';
-import { parseDsl, type AppBlockRequest, type Document } from '../../protocol';
-import { tetrisHit, tetrisRotate, tetrisClearLines } from '../../ui/components/media/app-block/tetris-core';
+import { parseDsl, type AppBlockRequest, type Document } from '../../packages/core/src';
+import { tetrisHit, tetrisRotate, tetrisClearLines } from '../../packages/react/src/components/media/app-block/tetris-core';
 
 export const capturedTetrisSource=captured.trimEnd();
 const parsed=parseDsl(capturedTetrisSource,'reviewed-tetris');
