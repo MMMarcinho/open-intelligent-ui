@@ -94,17 +94,49 @@ function committed(nodes:Node[],openContainers=false):Node[]{
   for(const n of nodes){
     if(n.kind==='element'||n.kind==='if'||n.kind==='each'){
       const children=committed(n.children,openContainers);
-      if(n.span.end>=0)result.push({...n,children});
-      else if(openContainers&&children.length)result.push({...n,children});
+      if(n.span.end>=0)result.push({...n,span:{...n.span},children});
+      else if(openContainers&&children.length)result.push({...n,span:{...n.span},children});
     }else if(n.span.end>=0)result.push(n);
   }
   return result;
 }
+class Cursor {
+  diagnostics: Diagnostic[] = [];
+  declarations: Declaration[] = [];
+  children: Node[] = [];
+  stack: {name:string;node:Node & {children:Node[]}}[] = [];
+  offset = 0;
+  textStart = 0;
+  count = 0;
+}
+
+function overBudget(messageId: string, end: number): Document {
+  return {protocol:'iui/0.1',messageId,declarations:[],children:[],diagnostics:[
+    {code:'source_budget',message:'输入超过 200 KB',span:{start:0,end},severity:'error'}
+  ],complete:false};
+}
+
+const encoder = new TextEncoder();
 export function parseDsl(source:string,messageId='preview',final=true,openContainers=false):Document{
-  const diagnostics:Diagnostic[]=[],declarations:Declaration[]=[],children:Node[]=[];
-  if(new TextEncoder().encode(source).length>limits.sourceBytes){return {protocol:'iui/0.1',messageId,declarations,children,diagnostics:[{code:'source_budget',message:'输入超过 200 KB',span:{start:0,end:source.length},severity:'error'}],complete:false};}
-  const stack:{name:string;node:Node&{children:Node[]}}[]=[];
-  let target=children,i=0,textStart=0,count=0;
+  if(source.length > limits.sourceBytes || encoder.encode(source).length > limits.sourceBytes)
+    return overBudget(messageId, source.length);
+  return scan(source, messageId, final, openContainers, new Cursor());
+}
+
+/** Resume only after stable tokens. The trailing text, partial syntax and EOF diagnostics
+ * are provisional: a later chunk can complete a tag, expression or raw closing line. */
+function scan(source:string, messageId:string, final:boolean, openContainers:boolean, cursor:Cursor):Document {
+  const { diagnostics, declarations, children, stack } = cursor;
+  let { offset:i, textStart, count } = cursor;
+  let target = stack.at(-1)?.node.children ?? children;
+  let savedLength = target.length, savedDiagnostics = diagnostics.length;
+  function checkpoint() {
+    cursor.offset = i;
+    cursor.textStart = textStart;
+    cursor.count = count;
+    savedLength = target.length;
+    savedDiagnostics = diagnostics.length;
+  }
   const flush=(end:number)=>{if(end>textStart)target.push({kind:'text',text:source.slice(textStart,end),span:{start:textStart,end}});textStart=end;};
   const add=(node:Node)=>{if(++count>limits.nodes)throw new Error('node budget exceeded');target.push(node);};
   try {while(i<source.length){
@@ -122,7 +154,7 @@ export function parseDsl(source:string,messageId='preview',final=true,openContai
     if(source[i]==='\\'&&source[i+1]==='{'){i+=2;continue;}
     if(source.startsWith('{@body',i)){
       const end=balanced(source,i);if(end<0){diagnostics.push({code:'incomplete_body',message:'状态声明未结束',span:{start:i,end:source.length},severity:openContainers?'warning':'error'});break;}
-      flush(i);const d=declaration(source.slice(i+6,end-1),i,end,diagnostics);if(d)declarations.push(d);i=end;textStart=i;continue;
+      flush(i);const d=declaration(source.slice(i+6,end-1),i,end,diagnostics);if(d)declarations.push(d);i=end;textStart=i;checkpoint();continue;
     }
     if(source.startsWith('{#if ',i)||source.startsWith('{#each ',i)){
       const end=balanced(source,i);if(end<0){diagnostics.push({code:'incomplete_directive',message:'控制指令未结束',span:{start:i,end:source.length},severity:openContainers?'warning':'error'});break;}
@@ -134,13 +166,13 @@ export function parseDsl(source:string,messageId='preview',final=true,openContai
         add(node);stack.push({name:node.kind,node:node as Node&{children:Node[]}});target=node.children;
       }
       else diagnostics.push({code:'directive_syntax',message:'无效循环或条件指令',span:{start:i,end},severity:'error'});
-      i=end;textStart=i;continue;
+      i=end;textStart=i;checkpoint();continue;
     }
     if(source.startsWith('{/if}',i)||source.startsWith('{/each}',i)){
       const name=source.startsWith('{/if}',i)?'if':'each',end=i+name.length+3;flush(i);
       if(stack.at(-1)?.name===name){const entry=stack.pop()!;entry.node.span.end=end;target=stack.at(-1)?.node.children||children;}
       else diagnostics.push({code:'mismatched_close',message:`意外的 ${name} 结束指令`,span:{start:i,end},severity:'error'});
-      i=end;textStart=i;continue;
+      i=end;textStart=i;checkpoint();continue;
     }
     if(source[i]==='<'&&/^<\/?[A-Za-z][\w-]*/.test(source.slice(i))){
       const end=tagEnd(source,i);if(end<0){diagnostics.push({code:'incomplete_tag',message:'标签未结束',span:{start:i,end:source.length},severity:openContainers?'warning':'error'});break;}
@@ -161,30 +193,100 @@ export function parseDsl(source:string,messageId='preview',final=true,openContai
         const content=source.slice(end,closing.start);
         if(new TextEncoder().encode(content).length>32_000)diagnostics.push({code:'raw_block_budget',message:`${name} 内容超过 32 KB`,span:{start:end,end:closing.start},severity:'error'});
         add({kind:'element',name,attributes:attrs,children:[],rawContent:content,span:{start:i,end:closing.end}});
-        i=closing.end;textStart=i;continue;
+        i=closing.end;textStart=i;
+        // A raw closer at EOF can still become literal text on the same line.
+        if(source[i] === '\n' || source.startsWith('\r\n',i)) checkpoint();
+        else if(!final) break;
+        continue;
       }
       if(close){if(stack.at(-1)?.name===name){const entry=stack.pop()!;entry.node.span.end=end;target=stack.at(-1)?.node.children||children;}else diagnostics.push({code:'mismatched_close',message:`结束标签 </${name}> 不匹配`,span:{start:i,end},severity:'error'});}
       else {const self=/\/\s*$/.test(raw),attrs=raw.slice(name.length,self?raw.lastIndexOf('/'):undefined);const node:Node={kind:'element',name,attributes:parseAttributes(attrs,i+1+name.length,diagnostics),children:[],span:{start:i,end:self?end:-1}};add(node);if(!self){if(stack.length>=limits.depth){diagnostics.push({code:'depth_budget',message:'嵌套超过 32 层',span:{start:i,end},severity:'error'});node.span.end=end;}else{stack.push({name,node});target=node.children;}}}
-      i=end;textStart=i;continue;
+      i=end;textStart=i;checkpoint();continue;
     }
     if(stack.length>0&&source[i]==='{'&&!source.startsWith('{@',i)&&!source.startsWith('{#',i)){
-      const end=balanced(source,i);if(end>i+2){const expr=source.slice(i+1,end-1).trim();if(expr&&!expr.startsWith('/')){flush(i);add({kind:'expression',source:expr,span:{start:i,end}});i=end;textStart=i;continue;}}
-      if(openContainers&&end<0){diagnostics.push({code:'incomplete_expression',message:'表达式未结束',span:{start:i,end:source.length},severity:'warning'});break;}
+      const end=balanced(source,i);if(end>i+2){const expr=source.slice(i+1,end-1).trim();if(expr&&!expr.startsWith('/')){flush(i);add({kind:'expression',source:expr,span:{start:i,end}});i=end;textStart=i;checkpoint();continue;}}
+      if(!final&&end<0){diagnostics.push({code:'incomplete_expression',message:'表达式未结束',span:{start:i,end:source.length},severity:'warning'});break;}
     }
     if(openContainers&&source[i]==='{'&&balanced(source,i)<0){diagnostics.push({code:'incomplete_expression',message:'结构未结束',span:{start:i,end:source.length},severity:'warning'});break;}
     if(openContainers&&(source.slice(i)==='<'||source.slice(i)==='</')){diagnostics.push({code:'incomplete_tag',message:'标签未结束',span:{start:i,end:source.length},severity:'warning'});break;}
+    // A run without token prefixes cannot change how the next chunk is lexed.
+    if (!final && i === cursor.offset && !/[<{\\`~]/.test(source[i])) {
+      while(i < source.length && !/[<{\\`~]/.test(source[i])) i++;
+      checkpoint();
+      continue;
+    }
     i++;
   }}catch(e){diagnostics.push({code:'resource_budget',message:String(e),span:{start:i,end:i},severity:'error'});}
   flush(i);
   if(i<source.length&&final){target.push({kind:'text',text:source.slice(i),span:{start:i,end:source.length}});}
   for(const entry of stack){diagnostics.push({code:'unclosed_tag',message:`未闭合 ${entry.name}`,span:{start:entry.node.span.start,end:source.length},severity:final?'error':'warning'});if(final)entry.node.span.end=source.length;}
-  return {protocol:'iui/0.1',messageId,declarations,children:final?children:committed(children,openContainers),diagnostics,complete:final&&diagnostics.every(d=>d.severity!=='error')};
+  if (final) return { protocol:'iui/0.1', messageId, declarations, children, diagnostics,
+    complete:diagnostics.every(d=>d.severity!=='error') };
+  const preview: Document = { protocol:'iui/0.1', messageId, declarations:declarations.slice(),
+    children:committed(children,openContainers), diagnostics:diagnostics.slice(), complete:false };
+  target.length = savedLength;
+  diagnostics.length = savedDiagnostics;
+  return preview;
 }
 /** Preview only complete syntax and text inside open containers; never synthesize a closing token. */
 export function parseDslPreview(source:string,messageId='preview'):Document{return parseDsl(source,messageId,false,true);}
-export class StreamParser {
-  private source=''; constructor(readonly messageId:string){}
-  append(chunk:string,final=false):Document{this.source+=chunk;return parseDsl(this.source,this.messageId,final);}
-  reset(){this.source='';}
-  get text(){return this.source;}
+/** Compile to the structured-cloneable iui/0.1 document consumed by Runtime. */
+export function compile(source: string, messageId = 'preview'): Document {
+  return parseDsl(source, messageId);
+}
+
+export class IncrementalCompiler {
+  private source = '';
+  private cursor = new Cursor();
+  private bytes = 0;
+  private length = 0;
+  protected get exceededBudget() { return this.length > limits.sourceBytes || this.bytes > limits.sourceBytes; }
+  protected finished = false;
+  constructor(readonly messageId = 'preview', private readonly openContainers = true) {}
+
+  get text() { return this.source; }
+  get committedOffset() { return this.cursor.offset; }
+
+  append(chunk: string, final = false): Document {
+    if (this.finished) throw new Error('Call reset() before starting another document');
+    this.finished = final;
+    this.length += chunk.length;
+    if (!this.exceededBudget) {
+      // Two unpaired UTF-16 halves cost six UTF-8 bytes separately, four together.
+      if (/[\uD800-\uDBFF]$/.test(this.source) && /^[\uDC00-\uDFFF]/.test(chunk)) this.bytes -= 2;
+      this.bytes += encoder.encode(chunk).length;
+    }
+    if (this.exceededBudget) {
+      this.source = '';
+      this.cursor = new Cursor();
+      return overBudget(this.messageId, this.length);
+    }
+    this.source += chunk;
+    return scan(this.source, this.messageId, final, !final && this.openContainers, this.cursor);
+  }
+
+  finish(chunk = '') { return this.append(chunk, true); }
+
+  reset() {
+    this.source = '';
+    this.cursor = new Cursor();
+    this.length = this.bytes = 0;
+    this.finished = false;
+  }
+}
+
+/** Compatibility API: keep open containers hidden until they close. */
+export class StreamParser extends IncrementalCompiler {
+  constructor(messageId: string) { super(messageId, false); }
+
+  override append(chunk: string, final = false): Document {
+    // Legacy callers can extend a previously finalized snapshot. Re-open from
+    // source because finalization may have closed spans or emitted errors.
+    if (this.finished && this.exceededBudget) this.finished = false;
+    if (this.finished) {
+      chunk = this.text + chunk;
+      this.reset();
+    }
+    return super.append(chunk, final);
+  }
 }

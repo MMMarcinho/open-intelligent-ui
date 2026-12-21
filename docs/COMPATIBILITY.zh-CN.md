@@ -18,4 +18,4 @@
 | 特殊宿主块 | `AppBlock` | 本地受限宿主已实现：不递归保存 HTML/style/script，明确点击后，只有精确匹配两份已审阅样本才提供隔离 iframe；默认无授权或修改后不运行。`sandbox="allow-scripts"` 且无 `allow-same-origin`，CSP 拒网；停止/重启销毁并重建。样式是本项目适配，不声称还原 GPT 内部实现；无法严格限制恶意 CPU 循环。详见 [AppBlock 说明](APPBLOCK.zh-CN.md)。 |
 | 原始矢量 | `svg` | 未支持模型提供的 SVG。固定图标与 `Chart` 自行生成安全 SVG。 |
 
-组件注册表在 `packages/core/src/registry.ts` 可读、可扩展。新增组件应先决定本地/宿主/未支持状态、属性白名单与安全处理，再更新 schema、测试和矩阵；不可用静态外观替代真实交互并标记为成功。
+组件注册表在 `packages/compiler/src/registry.ts` 可读、可扩展。新增组件应先决定本地/宿主/未支持状态、属性白名单与安全处理，再更新 schema、测试和矩阵；不可用静态外观替代真实交互并标记为成功。

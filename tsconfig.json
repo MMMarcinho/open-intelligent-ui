@@ -23,6 +23,12 @@
       ],
       "@open-intelligent-ui/react/styles.css": [
         "./packages/react/src/styles.css"
+      ],
+      "@open-intelligent-ui/compiler": [
+        "./packages/compiler/src/index.ts"
+      ],
+      "@open-intelligent-ui/compiler/*": [
+        "./packages/compiler/src/*.ts"
       ]
     }
   },

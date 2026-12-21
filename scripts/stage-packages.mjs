@@ -1,6 +1,6 @@
 import { cp, copyFile, mkdir, rm, writeFile } from 'node:fs/promises';
 
-for (const name of ['core', 'react']) {
+for (const name of ['compiler', 'core', 'react']) {
   const entry = new URL(`../packages/${name}/`, import.meta.url);
   const dist = new URL('dist/', entry);
   await rm(dist, { recursive: true, force: true });
