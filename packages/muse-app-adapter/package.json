@@ -1,0 +1,9 @@
+{
+  "name": "@open-intelligent-ui/muse-app-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@open-intelligent-ui/core": "0.1.0"
+  }
+}

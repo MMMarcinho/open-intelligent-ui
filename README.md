@@ -53,18 +53,20 @@ npm run build       # 库、JSON Schema 和静态演示
 
 ![Open Intelligent UI 数据流：模型文本、流式解析、AST 校验、安全运行时和 React 渲染](docs/assets/architecture.svg)
 
-- `protocol/`：DSL 解析、结构校验、JSON Schema、受限表达式和消息状态；不依赖 React。
-- `ui/`：组件、渲染器与主题；`packages/react-ui/` 汇总公开的 React 导出。
-- `services/`：站点适配、消息生命周期与独立渲染视图；DeepSeek 网页可选[统一智能 UI 开关](docs/CHROME_INTELLIGENT_LAYOUT.zh-CN.md)，经核实的发送契约独立于通用渲染层。
-- `packages/chrome-extension/`：未打包 MV3 扩展装配；静态适配 DeepSeek 的助手正文，可手动加载验证。使用方法见[扩展说明](packages/chrome-extension/README.md)。
-- `packages/dsh-plugin/`：DeepSeek Harness Web / Desktop 的助手消息渲染插件；使用方法见[插件说明](packages/dsh-plugin/README.md)。
+| 工作区 | 职责 | 产物 |
+| --- | --- | --- |
+| `@open-intelligent-ui/core` | DSL 解析、AST 校验、Schema、受限运行时和宿主接口，不依赖 React | ESM + 类型声明 |
+| `@open-intelligent-ui/react` | React 渲染 SDK、组件、主题和样式，依赖 core | ESM + 类型声明 + CSS |
+| `@open-intelligent-ui/chrome-extension` | Chrome 宿主和 DeepSeek 网页接线 | 可加载的 MV3 目录，不通过 npm 安装 |
+| `open-intelligent-ui-dsh-plugin` | DSH Web / Desktop 宿主接线 | Host 与浏览器双入口插件 |
+| `@open-intelligent-ui/muse-app-adapter` | Muse 的编译和状态桥 | 私有工作区，保留原有导出 |
 
-项目内可以这样组合解析器与渲染器。以下相对路径以仓库根目录的入口文件为基准：
+通用宿主辅助代码暂留在 `services/`，不作为 SDK 的公开 API。下面是应用里组合解析器与 React SDK 的方式：
 
 ```tsx
-import { parseDsl, Runtime } from './protocol';
-import { ThemeProvider, UIRenderer } from './packages/react-ui';
-import './ui/styles.css';
+import { parseDsl, Runtime } from '@open-intelligent-ui/core';
+import { ThemeProvider, UIRenderer } from '@open-intelligent-ui/react';
+import '@open-intelligent-ui/react/styles.css';
 
 const source = '<title>Hello, UI</title>';
 const runtime = new Runtime(parseDsl(source, 'message-1'));
@@ -76,7 +78,7 @@ export function Demo() {
 }
 ```
 
-构建后可使用包导出路径 `open-intelligent-ui/protocol`、`open-intelligent-ui/react-ui` 与 `open-intelligent-ui/styles.css`；包仍为私有、未发布。主题 token 的可覆盖范围见[主题说明](docs/THEMES.zh-CN.md)。
+从本仓库运行 `npm ci` 和 `npm run build` 可获得各工作区产物。旧的 `open-intelligent-ui/protocol`、`open-intelligent-ui/react-ui` 和 `open-intelligent-ui/styles.css` 导出仍可用。新 SDK 名称未发布到 npm；DSH 插件沿用原 npm 包名；本次不改外部宿主或 vendor 快照。具体打包方式见[工作区说明](docs/PACKAGES.md)。主题 token 的可覆盖范围见[主题说明](docs/THEMES.zh-CN.md)。
 
 ## 能力与限制
 
@@ -103,3 +105,5 @@ export function Demo() {
 - [模型提示词与 token 预算](docs/MODEL_PROMPT.zh-CN.md) · [本地验证记录](docs/VERIFICATION.zh-CN.md)
 
 两张配图均为仓库内可维护的 SVG 示意，不是浏览器截图。
+
+宿主可通过 [AppBlock 逐次源码确认](docs/APPBLOCK.zh-CN.md) 运行自包含的生成式 HTML，默认关闭。工作台仍只允许已审阅样本。

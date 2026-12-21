@@ -17,6 +17,8 @@ export type HostAdapter = {
   requestAction?: (action: HostAction) => Promise<{ ok: boolean; message?: string }>;
   resolveResource?: (request: ResourceRequest) => Promise<{ ok: boolean; value?: Value; message?: string }>;
   /** Called only after a user presses Run. The host must review/allowlist this content. */
+  /** 没有预审适配器时，宿主可按次向用户展示并确认完整源码。 */
+  reviewGeneratedAppBlock?: (request: Readonly<AppBlockRequest>) => Promise<boolean>;
   authorizeAppBlock?: (request: AppBlockRequest) => Promise<{ ok: boolean; html?: string; message?: string }>;
 };
 export const limits = { sourceBytes: 200_000, nodes: 2_000, renderNodes: 2_000, depth: 32, expressionSteps: 5_000, arrayItems: 1_000, stringLength: 20_000, actionLength: 8_000 } as const;

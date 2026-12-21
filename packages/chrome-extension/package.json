@@ -1,0 +1,13 @@
+{
+  "name": "@open-intelligent-ui/chrome-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@open-intelligent-ui/core": "0.1.0",
+    "@open-intelligent-ui/react": "0.1.0"
+  }
+}

@@ -1,6 +1,6 @@
 /** Offline visual fixture only: this deliberately mocks the bridge, never calls a chat endpoint. */
 import rules from '../docs/prompts/recommended.en.txt';
-import styles from '../ui/styles.css';
+import styles from '@open-intelligent-ui/react/styles.css';
 import { IntelligentLayoutController } from '../services/intelligent-layout/controller.js';
 import { LayoutEnvelope } from '../services/intelligent-layout/envelope.js';
 import { controlEvent, statusEvent, type BridgeCommand, type SendIntent } from '../services/intelligent-layout/bridge-protocol.js';

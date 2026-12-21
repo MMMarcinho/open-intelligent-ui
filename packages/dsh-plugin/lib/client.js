@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'open-intelligent-ui-dsh-plugin',
+  id: "open-intelligent-ui-dsh-plugin",
   factory: (require) => {
     const module = { exports: {} };
     const exports = module.exports;
@@ -32,7 +32,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// packages/dsh-plugin/src/client.tsx
+// src/client.tsx
 var client_exports = {};
 __export(client_exports, {
   apply: () => apply,
@@ -42,10 +42,10 @@ module.exports = __toCommonJS(client_exports);
 var import_react8 = __toESM(require("react"), 1);
 var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primitives");
 
-// protocol/types.ts
+// ../core/src/types.ts
 var limits = { sourceBytes: 2e5, nodes: 2e3, renderNodes: 2e3, depth: 32, expressionSteps: 5e3, arrayItems: 1e3, stringLength: 2e4, actionLength: 8e3 };
 
-// protocol/registry.ts
+// ../core/src/registry.ts
 var local = "\u672C\u5730 React \u5B9E\u73B0";
 var host = "\u9700\u5BBF\u4E3B\u8D44\u6E90\u6216\u6388\u6743";
 var registry = [
@@ -77,7 +77,7 @@ var safeColor = (value) => {
   return colors2[value];
 };
 
-// protocol/parser.ts
+// ../core/src/parser.ts
 function balanced(source, start, open = "{", close = "}") {
   let depth = 0, quote = "";
   for (let i2 = start; i2 < source.length; i2++) {
@@ -428,7 +428,7 @@ function parseDslPreview(source, messageId = "preview") {
   return parseDsl(source, messageId, false, true);
 }
 
-// node_modules/acorn/dist/acorn.mjs
+// ../../node_modules/acorn/dist/acorn.mjs
 var astralIdentifierCodes = [509, 0, 227, 0, 150, 4, 294, 9, 1368, 2, 2, 1, 6, 3, 41, 2, 5, 0, 166, 1, 574, 3, 9, 9, 7, 9, 32, 4, 318, 1, 78, 5, 71, 10, 50, 3, 123, 2, 54, 14, 32, 10, 3, 1, 11, 3, 46, 10, 8, 0, 46, 9, 7, 2, 37, 13, 2, 9, 6, 1, 45, 0, 13, 2, 49, 13, 9, 3, 2, 11, 83, 11, 7, 0, 3, 0, 158, 11, 6, 9, 7, 3, 56, 1, 2, 6, 3, 1, 3, 2, 10, 0, 11, 1, 3, 6, 4, 4, 68, 8, 2, 0, 3, 0, 2, 3, 2, 4, 2, 0, 15, 1, 83, 17, 10, 9, 5, 0, 82, 19, 13, 9, 214, 6, 3, 8, 28, 1, 83, 16, 16, 9, 82, 12, 9, 9, 7, 19, 58, 14, 5, 9, 243, 14, 166, 9, 71, 5, 2, 1, 3, 3, 2, 0, 2, 1, 13, 9, 120, 6, 3, 6, 4, 0, 29, 9, 41, 6, 2, 3, 9, 0, 10, 10, 47, 15, 199, 7, 137, 9, 54, 7, 2, 7, 17, 9, 57, 21, 2, 13, 123, 5, 4, 0, 2, 1, 2, 6, 2, 0, 9, 9, 49, 4, 2, 1, 2, 4, 9, 9, 55, 9, 266, 3, 10, 1, 2, 0, 49, 6, 4, 4, 14, 10, 5350, 0, 7, 14, 11465, 27, 2343, 9, 87, 9, 39, 4, 60, 6, 26, 9, 535, 9, 470, 0, 2, 54, 8, 3, 82, 0, 12, 1, 19628, 1, 4178, 9, 519, 45, 3, 22, 543, 4, 4, 5, 9, 7, 3, 6, 31, 3, 149, 2, 1418, 49, 513, 54, 5, 49, 9, 0, 15, 0, 23, 4, 2, 14, 1361, 6, 2, 16, 3, 6, 2, 1, 2, 4, 101, 0, 161, 6, 10, 9, 357, 0, 62, 13, 499, 13, 245, 1, 2, 9, 233, 0, 3, 0, 8, 1, 6, 0, 475, 6, 110, 6, 6, 9, 4759, 9, 787719, 239];
 var astralIdentifierStartCodes = [0, 11, 2, 25, 2, 18, 2, 1, 2, 14, 3, 13, 35, 122, 70, 52, 268, 28, 4, 48, 48, 31, 14, 29, 6, 37, 11, 29, 3, 35, 5, 7, 2, 4, 43, 157, 19, 35, 5, 35, 5, 39, 9, 51, 13, 10, 2, 14, 2, 6, 2, 1, 2, 10, 2, 14, 2, 6, 2, 1, 4, 51, 13, 310, 10, 21, 11, 7, 25, 5, 2, 41, 2, 8, 70, 5, 3, 0, 2, 43, 2, 1, 4, 0, 3, 22, 11, 22, 10, 30, 66, 18, 2, 1, 11, 21, 11, 25, 7, 25, 39, 55, 7, 1, 65, 0, 16, 3, 2, 2, 2, 28, 43, 28, 4, 28, 36, 7, 2, 27, 28, 53, 11, 21, 11, 18, 14, 17, 111, 72, 56, 50, 14, 50, 14, 35, 39, 27, 10, 22, 251, 41, 7, 1, 17, 5, 57, 28, 11, 0, 9, 21, 43, 17, 47, 20, 28, 22, 13, 52, 58, 1, 3, 0, 14, 44, 33, 24, 27, 35, 30, 0, 3, 0, 9, 34, 4, 0, 13, 47, 15, 3, 22, 0, 2, 0, 36, 17, 2, 24, 20, 1, 64, 6, 2, 0, 2, 3, 2, 14, 2, 9, 8, 46, 39, 7, 3, 1, 3, 21, 2, 6, 2, 1, 2, 4, 4, 0, 19, 0, 13, 4, 31, 9, 2, 0, 3, 0, 2, 37, 2, 0, 26, 0, 2, 0, 45, 52, 19, 3, 21, 2, 31, 47, 21, 1, 2, 0, 185, 46, 42, 3, 37, 47, 21, 0, 60, 42, 14, 0, 72, 26, 38, 6, 186, 43, 117, 63, 32, 7, 3, 0, 3, 7, 2, 1, 2, 23, 16, 0, 2, 0, 95, 7, 3, 38, 17, 0, 2, 0, 29, 0, 11, 39, 8, 0, 22, 0, 12, 45, 20, 0, 19, 72, 200, 32, 32, 8, 2, 36, 18, 0, 50, 29, 113, 6, 2, 1, 2, 37, 22, 0, 26, 5, 2, 1, 2, 31, 15, 0, 24, 43, 261, 18, 16, 0, 2, 12, 2, 33, 125, 0, 80, 921, 103, 110, 18, 195, 2637, 96, 16, 1071, 18, 5, 26, 3994, 6, 582, 6842, 29, 1763, 568, 8, 30, 18, 78, 18, 29, 19, 47, 17, 3, 32, 20, 6, 18, 433, 44, 212, 63, 33, 24, 3, 24, 45, 74, 6, 0, 67, 12, 65, 1, 2, 0, 15, 4, 10, 7381, 42, 31, 98, 114, 8702, 3, 2, 6, 2, 1, 2, 290, 16, 0, 30, 2, 3, 0, 15, 3, 9, 395, 2309, 106, 6, 12, 4, 8, 8, 9, 5991, 84, 2, 70, 2, 1, 3, 0, 3, 1, 3, 3, 2, 11, 2, 0, 2, 6, 2, 64, 2, 3, 3, 7, 2, 6, 2, 27, 2, 3, 2, 4, 2, 0, 4, 6, 2, 339, 3, 24, 2, 24, 2, 30, 2, 24, 2, 30, 2, 24, 2, 30, 2, 24, 2, 30, 2, 24, 2, 7, 1845, 30, 7, 5, 262, 61, 147, 44, 11, 6, 17, 0, 322, 29, 19, 43, 485, 27, 229, 29, 3, 0, 208, 30, 2, 2, 2, 1, 2, 6, 3, 4, 10, 1, 225, 6, 2, 3, 2, 1, 2, 14, 2, 196, 60, 67, 8, 0, 1205, 3, 2, 26, 2, 1, 2, 0, 3, 0, 2, 9, 2, 3, 2, 0, 2, 0, 7, 0, 5, 0, 2, 0, 2, 0, 2, 2, 2, 1, 2, 0, 3, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 1, 2, 0, 3, 3, 2, 6, 2, 3, 2, 3, 2, 0, 2, 9, 2, 16, 6, 2, 2, 4, 2, 16, 4421, 42719, 33, 4381, 3, 5773, 3, 7472, 16, 621, 2467, 541, 1507, 4938, 6, 8489];
 var nonASCIIidentifierChars = "\u200C\u200D\xB7\u0300-\u036F\u0387\u0483-\u0487\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u0610-\u061A\u064B-\u0669\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u06F0-\u06F9\u0711\u0730-\u074A\u07A6-\u07B0\u07C0-\u07C9\u07EB-\u07F3\u07FD\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u082D\u0859-\u085B\u0897-\u089F\u08CA-\u08E1\u08E3-\u0903\u093A-\u093C\u093E-\u094F\u0951-\u0957\u0962\u0963\u0966-\u096F\u0981-\u0983\u09BC\u09BE-\u09C4\u09C7\u09C8\u09CB-\u09CD\u09D7\u09E2\u09E3\u09E6-\u09EF\u09FE\u0A01-\u0A03\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A66-\u0A71\u0A75\u0A81-\u0A83\u0ABC\u0ABE-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AE2\u0AE3\u0AE6-\u0AEF\u0AFA-\u0AFF\u0B01-\u0B03\u0B3C\u0B3E-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B55-\u0B57\u0B62\u0B63\u0B66-\u0B6F\u0B82\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD7\u0BE6-\u0BEF\u0C00-\u0C04\u0C3C\u0C3E-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C62\u0C63\u0C66-\u0C6F\u0C81-\u0C83\u0CBC\u0CBE-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CE2\u0CE3\u0CE6-\u0CEF\u0CF3\u0D00-\u0D03\u0D3B\u0D3C\u0D3E-\u0D44\u0D46-\u0D48\u0D4A-\u0D4D\u0D57\u0D62\u0D63\u0D66-\u0D6F\u0D81-\u0D83\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\u0E50-\u0E59\u0EB1\u0EB4-\u0EBC\u0EC8-\u0ECE\u0ED0-\u0ED9\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E\u0F3F\u0F71-\u0F84\u0F86\u0F87\u0F8D-\u0F97\u0F99-\u0FBC\u0FC6\u102B-\u103E\u1040-\u1049\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F-\u109D\u135D-\u135F\u1369-\u1371\u1712-\u1715\u1732-\u1734\u1752\u1753\u1772\u1773\u17B4-\u17D3\u17DD\u17E0-\u17E9\u180B-\u180D\u180F-\u1819\u18A9\u1920-\u192B\u1930-\u193B\u1946-\u194F\u19D0-\u19DA\u1A17-\u1A1B\u1A55-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AB0-\u1ABD\u1ABF-\u1ADD\u1AE0-\u1AEB\u1B00-\u1B04\u1B34-\u1B44\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1B82\u1BA1-\u1BAD\u1BB0-\u1BB9\u1BE6-\u1BF3\u1C24-\u1C37\u1C40-\u1C49\u1C50-\u1C59\u1CD0-\u1CD2\u1CD4-\u1CE8\u1CED\u1CF4\u1CF7-\u1CF9\u1DC0-\u1DFF\u200C\u200D\u203F\u2040\u2054\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2CEF-\u2CF1\u2D7F\u2DE0-\u2DFF\u302A-\u302F\u3099\u309A\u30FB\uA620-\uA629\uA66F\uA674-\uA67D\uA69E\uA69F\uA6F0\uA6F1\uA802\uA806\uA80B\uA823-\uA827\uA82C\uA880\uA881\uA8B4-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F1\uA8FF-\uA909\uA926-\uA92D\uA947-\uA953\uA980-\uA983\uA9B3-\uA9C0\uA9D0-\uA9D9\uA9E5\uA9F0-\uA9F9\uAA29-\uAA36\uAA43\uAA4C\uAA4D\uAA50-\uAA59\uAA7B-\uAA7D\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAEB-\uAAEF\uAAF5\uAAF6\uABE3-\uABEA\uABEC\uABED\uABF0-\uABF9\uFB1E\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFF10-\uFF19\uFF3F\uFF65";
@@ -6125,7 +6125,7 @@ function parseExpressionAt2(input, pos, options) {
   return Parser.parseExpressionAt(input, pos, options);
 }
 
-// protocol/runtime.ts
+// ../core/src/runtime.ts
 var forbidden = /* @__PURE__ */ new Set(["__proto__", "prototype", "constructor", "caller", "callee", "arguments", "window", "globalThis", "document", "self", "top", "parent", "Function", "eval", "fetch", "XMLHttpRequest"]);
 var shadowableHostGlobals = /* @__PURE__ */ new Set(["window", "globalThis", "document", "self", "top", "parent"]);
 function keyOf(value) {
@@ -6476,7 +6476,7 @@ var Runtime = class {
   }
 };
 
-// protocol/schema.ts
+// ../core/src/schema.ts
 var documentSchema = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
   $id: "https://example.invalid/iui/0.1/document.schema.json",
@@ -6504,7 +6504,7 @@ var documentSchema = {
   }
 };
 
-// protocol/render-budget.ts
+// ../core/src/render-budget.ts
 var RenderBudgetExceeded = class extends Error {
   constructor() {
     super("UI \u5C55\u5F00\u8D85\u8FC7\u6D88\u606F\u7EA7\u8282\u70B9\u6216\u6DF1\u5EA6\u4E0A\u9650");
@@ -6517,11 +6517,11 @@ var RenderBudget = class {
   }
 };
 
-// ui/renderer/Renderer.tsx
+// ../react/src/renderer/Renderer.tsx
 var import_react7 = __toESM(require("react"), 1);
 var import_react_dom = require("react-dom");
 
-// ui/theme/index.tsx
+// ../react/src/theme/index.tsx
 var import_react = require("react");
 var import_jsx_runtime = require("react/jsx-runtime");
 var systemFont = 'ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif';
@@ -6585,207 +6585,207 @@ function ThemeProvider({ name = "studio", mode = "light", overrides = {}, childr
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThemeContext.Provider, { value: t, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "iui-theme", style: { ...vars, colorScheme: mode }, children }) });
 }
 
-// ui/components/text/text/Text.tsx
+// ../react/src/components/text/text/Text.tsx
 var import_jsx_runtime2 = require("react/jsx-runtime");
 function Text({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "iui-text", style, children });
 }
 
-// ui/components/text/title/Title.tsx
+// ../react/src/components/text/title/Title.tsx
 var import_jsx_runtime3 = require("react/jsx-runtime");
 function Title({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { className: "iui-title", style, children });
 }
 
-// ui/components/text/caption/Caption.tsx
+// ../react/src/components/text/caption/Caption.tsx
 var import_jsx_runtime4 = require("react/jsx-runtime");
 function Caption({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { className: "iui-caption", style, children });
 }
 
-// ui/components/text/badge/Badge.tsx
+// ../react/src/components/text/badge/Badge.tsx
 var import_jsx_runtime5 = require("react/jsx-runtime");
 function Badge({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "iui-badge", style, children });
 }
 
-// ui/components/text/code/Code.tsx
+// ../react/src/components/text/code/Code.tsx
 var import_jsx_runtime6 = require("react/jsx-runtime");
 function Code({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("pre", { className: "iui-code", style, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("code", { children }) });
 }
 
-// ui/components/text/math-text/MathText.tsx
+// ../react/src/components/text/math-text/MathText.tsx
 var import_jsx_runtime7 = require("react/jsx-runtime");
 function MathText({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "iui-math", style, children });
 }
 
-// ui/components/text/label/Label.tsx
+// ../react/src/components/text/label/Label.tsx
 var import_jsx_runtime8 = require("react/jsx-runtime");
 function Label({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "iui-label", style, children });
 }
 
-// ui/components/text/bold/Bold.tsx
+// ../react/src/components/text/bold/Bold.tsx
 var import_jsx_runtime9 = require("react/jsx-runtime");
 function Bold({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { style, children });
 }
 
-// ui/components/text/italic/Italic.tsx
+// ../react/src/components/text/italic/Italic.tsx
 var import_jsx_runtime10 = require("react/jsx-runtime");
 function Italic({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("em", { style, children });
 }
 
-// ui/components/text/underline/Underline.tsx
+// ../react/src/components/text/underline/Underline.tsx
 var import_jsx_runtime11 = require("react/jsx-runtime");
 function Underline({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("u", { style, children });
 }
 
-// ui/components/text/strikethrough/Strikethrough.tsx
+// ../react/src/components/text/strikethrough/Strikethrough.tsx
 var import_jsx_runtime12 = require("react/jsx-runtime");
 function Strikethrough({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("s", { style, children });
 }
 
-// ui/components/text/blockquote/Blockquote.tsx
+// ../react/src/components/text/blockquote/Blockquote.tsx
 var import_jsx_runtime13 = require("react/jsx-runtime");
 function Blockquote({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("blockquote", { style, children });
 }
 
-// ui/components/text/code-block/CodeBlock.tsx
+// ../react/src/components/text/code-block/CodeBlock.tsx
 var import_jsx_runtime14 = require("react/jsx-runtime");
 function CodeBlock({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("pre", { className: "iui-code", style, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("code", { children }) });
 }
 
-// ui/components/text/icon/Icon.tsx
+// ../react/src/components/text/icon/Icon.tsx
 var import_jsx_runtime15 = require("react/jsx-runtime");
 var glyphs = { check: "\u2713", "check-circle": "\u2713", "alert-triangle": "\u26A0", settings: "\u2699", github: "\u25C6", sparkles: "\u2726", copy: "\u29C9", info: "\u24D8", cpu: "\u25A3", layers: "\u25A4", "arrow-right": "\u2192", "chevron-right": "\u203A", "arrow-down": "\u2193", "arrow-down-up": "\u2195", "chart-no-axes-combined": "\u25A5", "shield-check": "\u2B21" };
 function Icon({ name, style, inline = false }) {
   return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "iui-icon", style: { ...style, display: inline ? "inline-flex" : void 0 }, "aria-label": name, children: glyphs[name] ?? "\u2022" });
 }
 
-// ui/components/layout/box/Box.tsx
+// ../react/src/components/layout/box/Box.tsx
 var import_jsx_runtime16 = require("react/jsx-runtime");
 function Box({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "iui-box", style, children });
 }
 
-// ui/components/layout/row/Row.tsx
+// ../react/src/components/layout/row/Row.tsx
 var import_jsx_runtime17 = require("react/jsx-runtime");
 function Row({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "iui-row", style, children });
 }
 
-// ui/components/layout/column/Column.tsx
+// ../react/src/components/layout/column/Column.tsx
 var import_jsx_runtime18 = require("react/jsx-runtime");
 function Column({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "iui-col", style, children });
 }
 
-// ui/components/layout/flow/Flow.tsx
+// ../react/src/components/layout/flow/Flow.tsx
 var import_jsx_runtime19 = require("react/jsx-runtime");
 function Flow({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "iui-flow", style, children });
 }
 
-// ui/components/layout/card/Card.tsx
+// ../react/src/components/layout/card/Card.tsx
 var import_jsx_runtime20 = require("react/jsx-runtime");
 function Card({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("section", { className: "iui-card", style, children });
 }
 
-// ui/components/layout/grid/Grid.tsx
+// ../react/src/components/layout/grid/Grid.tsx
 var import_jsx_runtime21 = require("react/jsx-runtime");
 function Grid({ children, style, columns = 2 }) {
   return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "iui-grid", style: { ...style, gridTemplateColumns: `repeat(${Math.max(1, Math.min(6, columns))},minmax(0,1fr))` }, children });
 }
 
-// ui/components/layout/grid-item/GridItem.tsx
+// ../react/src/components/layout/grid-item/GridItem.tsx
 var import_jsx_runtime22 = require("react/jsx-runtime");
 function GridItem({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "iui-grid-item", style, children });
 }
 
-// ui/components/layout/flow-item/FlowItem.tsx
+// ../react/src/components/layout/flow-item/FlowItem.tsx
 var import_jsx_runtime23 = require("react/jsx-runtime");
 function FlowItem({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "iui-flow-item", style, children });
 }
 
-// ui/components/layout/carousel-item/CarouselItem.tsx
+// ../react/src/components/layout/carousel-item/CarouselItem.tsx
 var import_jsx_runtime24 = require("react/jsx-runtime");
 function CarouselItem({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "iui-carousel-item", style, children });
 }
 
-// ui/components/layout/divider/Divider.tsx
+// ../react/src/components/layout/divider/Divider.tsx
 var import_jsx_runtime25 = require("react/jsx-runtime");
 function Divider({ style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("hr", { className: "iui-divider", style });
 }
 
-// ui/components/layout/spacer/Spacer.tsx
+// ../react/src/components/layout/spacer/Spacer.tsx
 var import_jsx_runtime26 = require("react/jsx-runtime");
 function Spacer({ style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "iui-spacer", style: { flex: 1, minWidth: 8, ...style } });
 }
 
-// ui/components/layout/table/Table.tsx
+// ../react/src/components/layout/table/Table.tsx
 var import_jsx_runtime27 = require("react/jsx-runtime");
 function Table({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { role: "table", className: "iui-table", style, children });
 }
 
-// ui/components/layout/table-row/TableRow.tsx
+// ../react/src/components/layout/table-row/TableRow.tsx
 var import_jsx_runtime28 = require("react/jsx-runtime");
 function TableRow({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { role: "row", className: "iui-table-row", style, children });
 }
 
-// ui/components/layout/table-cell/TableCell.tsx
+// ../react/src/components/layout/table-cell/TableCell.tsx
 var import_jsx_runtime29 = require("react/jsx-runtime");
 function TableCell({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { role: "cell", className: "iui-table-cell", style, children });
 }
 
-// ui/components/layout/list/List.tsx
+// ../react/src/components/layout/list/List.tsx
 var import_jsx_runtime30 = require("react/jsx-runtime");
 function List({ children, style, marker }) {
   const listStyle = { ...style, listStyleType: marker === "none" ? "none" : marker === "disc" ? "disc" : void 0 };
   return marker === "disc" ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("ul", { className: "iui-list", style: listStyle, children }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("ol", { className: "iui-list", style: listStyle, children });
 }
 
-// ui/components/layout/list-item/ListItem.tsx
+// ../react/src/components/layout/list-item/ListItem.tsx
 var import_jsx_runtime31 = require("react/jsx-runtime");
 function ListItem({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("li", { style, children });
 }
 
-// ui/components/layout/popover/Popover.tsx
+// ../react/src/components/layout/popover/Popover.tsx
 var import_jsx_runtime32 = require("react/jsx-runtime");
 function Popover({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("details", { className: "iui-popover", style, children });
 }
 
-// ui/components/layout/popover-trigger/PopoverTrigger.tsx
+// ../react/src/components/layout/popover-trigger/PopoverTrigger.tsx
 var import_jsx_runtime33 = require("react/jsx-runtime");
 function PopoverTrigger({ children }) {
   return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("summary", { children });
 }
 
-// ui/components/layout/popover-content/PopoverContent.tsx
+// ../react/src/components/layout/popover-content/PopoverContent.tsx
 var import_jsx_runtime34 = require("react/jsx-runtime");
 function PopoverContent({ children, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "iui-popover-content", style, children });
 }
 
-// ui/components/layout/carousel/Carousel.tsx
+// ../react/src/components/layout/carousel/Carousel.tsx
 var import_react2 = __toESM(require("react"), 1);
 var import_jsx_runtime35 = require("react/jsx-runtime");
 function Carousel({ children, activeIndex = 0, onChange, style }) {
@@ -6797,37 +6797,37 @@ function Carousel({ children, activeIndex = 0, onChange, style }) {
   ] });
 }
 
-// ui/components/interaction/button/Button.tsx
+// ../react/src/components/interaction/button/Button.tsx
 var import_jsx_runtime36 = require("react/jsx-runtime");
 function Button({ children, style, onClick, disabled = false, variant, block = false }) {
   return /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("button", { type: "button", className: `iui-button${variant === "ghost" || variant === "outline" ? ` iui-${variant}` : ""}`, style: { ...style, width: block ? "100%" : style?.width }, onClick, disabled, children });
 }
 
-// ui/components/interaction/pressable/Pressable.tsx
+// ../react/src/components/interaction/pressable/Pressable.tsx
 var import_jsx_runtime37 = require("react/jsx-runtime");
 function Pressable({ children, style, onClick, disabled = false }) {
   return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("button", { type: "button", className: "iui-pressable", style, onClick, disabled, children });
 }
 
-// ui/components/interaction/input/Input.tsx
+// ../react/src/components/interaction/input/Input.tsx
 var import_jsx_runtime38 = require("react/jsx-runtime");
 function Input({ value, onChange, placeholder = "", style, disabled = false, number = false, block = false }) {
   return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("input", { className: "iui-field", type: number ? "number" : "text", value, onChange: (e) => onChange?.(e.target.value), placeholder, style: { ...style, width: block ? "100%" : style?.width }, disabled });
 }
 
-// ui/components/interaction/textarea/Textarea.tsx
+// ../react/src/components/interaction/textarea/Textarea.tsx
 var import_jsx_runtime39 = require("react/jsx-runtime");
 function Textarea({ value, onChange, placeholder = "", style, disabled = false, rows = 3, block = false }) {
   return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("textarea", { className: "iui-field", value, onChange: (e) => onChange?.(e.target.value), placeholder, rows: Math.max(1, Math.min(12, rows)), style: { ...style, width: block ? "100%" : style?.width }, disabled });
 }
 
-// ui/components/interaction/select/Select.tsx
+// ../react/src/components/interaction/select/Select.tsx
 var import_jsx_runtime40 = require("react/jsx-runtime");
 function Select({ value, onChange, options = [], style, disabled = false, block = false }) {
   return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("select", { className: "iui-field", value, onChange: (e) => onChange?.(e.target.value), style: { ...style, width: block ? "100%" : style?.width }, disabled, children: options.map((o, i2) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("option", { value: o.value, children: o.label }, `${o.value}-${i2}`)) });
 }
 
-// ui/components/interaction/checkbox/Checkbox.tsx
+// ../react/src/components/interaction/checkbox/Checkbox.tsx
 var import_jsx_runtime41 = require("react/jsx-runtime");
 function Checkbox({ children, checked, onChange, disabled = false, lineThrough = false, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("label", { className: "iui-check", style, children: [
@@ -6836,17 +6836,17 @@ function Checkbox({ children, checked, onChange, disabled = false, lineThrough =
   ] });
 }
 
-// ui/components/interaction/shared.tsx
+// ../react/src/components/interaction/shared.tsx
 var import_react3 = require("react");
 var RadioContext = (0, import_react3.createContext)({ value: void 0 });
 
-// ui/components/interaction/radio-group/RadioGroup.tsx
+// ../react/src/components/interaction/radio-group/RadioGroup.tsx
 var import_jsx_runtime42 = require("react/jsx-runtime");
 function RadioGroup({ children, value, onChange, direction = "row", style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(RadioContext.Provider, { value: { value, onChange }, children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", { className: `iui-radio-group${direction === "col" ? " vertical" : ""}`, style, children }) });
 }
 
-// ui/components/interaction/radio/Radio.tsx
+// ../react/src/components/interaction/radio/Radio.tsx
 var import_react4 = require("react");
 var import_jsx_runtime43 = require("react/jsx-runtime");
 function Radio({ children, value, disabled = false, style }) {
@@ -6857,25 +6857,25 @@ function Radio({ children, value, disabled = false, style }) {
   ] });
 }
 
-// ui/components/interaction/slider/Slider.tsx
+// ../react/src/components/interaction/slider/Slider.tsx
 var import_jsx_runtime44 = require("react/jsx-runtime");
 function Slider({ value, onChange, min = 0, max = 100, step = 1, disabled = false, style }) {
   return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("input", { className: "iui-slider", type: "range", min, max, step, value, onChange: (e) => onChange?.(Number(e.target.value)), disabled, style });
 }
 
-// ui/components/interaction/date-picker/DatePicker.tsx
+// ../react/src/components/interaction/date-picker/DatePicker.tsx
 var import_jsx_runtime45 = require("react/jsx-runtime");
 function DatePicker({ value, onChange, disabled = false, style, block = false }) {
   return /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("input", { className: "iui-field", type: "date", value, onChange: (e) => onChange?.(e.target.value), disabled, style: { ...style, width: block ? "100%" : style?.width } });
 }
 
-// ui/components/interaction/segmented-control/SegmentedControl.tsx
+// ../react/src/components/interaction/segmented-control/SegmentedControl.tsx
 var import_jsx_runtime46 = require("react/jsx-runtime");
 function SegmentedControl({ value, onChange, options = [], disabled = false, style, block = false }) {
   return /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "iui-segments", style: { ...style, width: block ? "100%" : style?.width }, children: options.map((o, i2) => /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("button", { type: "button", className: value === o.value ? "active" : "", onClick: () => onChange?.(o.value), disabled, children: o.label }, `${o.value}-${i2}`)) });
 }
 
-// ui/components/visualization/chart/Chart.tsx
+// ../react/src/components/visualization/chart/Chart.tsx
 var import_jsx_runtime47 = require("react/jsx-runtime");
 var colors = ["var(--iui-chart-1)", "var(--iui-chart-2)", "var(--iui-chart-3)", "var(--iui-chart-4)"];
 var num = (x) => {
@@ -6945,7 +6945,7 @@ function Chart({ content }) {
   ] });
 }
 
-// ui/components/media/unconfigured-host/UnconfiguredHost.tsx
+// ../react/src/components/media/unconfigured-host/UnconfiguredHost.tsx
 var import_jsx_runtime48 = require("react/jsx-runtime");
 function UnconfiguredHost({ name }) {
   return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", { className: "iui-unavailable", "data-component": name, children: [
@@ -6954,7 +6954,7 @@ function UnconfiguredHost({ name }) {
   ] });
 }
 
-// ui/components/media/unsupported-component/UnsupportedComponent.tsx
+// ../react/src/components/media/unsupported-component/UnsupportedComponent.tsx
 var import_jsx_runtime49 = require("react/jsx-runtime");
 function UnsupportedComponent({ name }) {
   return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "iui-unavailable", children: [
@@ -6963,10 +6963,10 @@ function UnsupportedComponent({ name }) {
   ] });
 }
 
-// ui/components/media/app-block/AppBlock.tsx
+// ../react/src/components/media/app-block/AppBlock.tsx
 var import_react5 = require("react");
 
-// ui/components/media/app-block/sandbox.ts
+// ../react/src/components/media/app-block/sandbox.ts
 var appBlockCsp = "default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'";
 var sampleStyles = `
 :root{--viz-border:#344357;--viz-card:#1e2a3b;--viz-panel:#243247;--viz-accent-bg:#394b75;--viz-accent:#8b8cf5;--viz-text:#eef3fa;--viz-muted:#a8b7ca}
@@ -6984,38 +6984,81 @@ function validApprovedAppHtml(html) {
 }
 function isolatedAppDocument(approvedHtml) {
   if (!validApprovedAppHtml(approvedHtml)) throw new Error("AppBlock \u5BBF\u4E3B\u5185\u5BB9\u672A\u901A\u8FC7\u9759\u6001\u9650\u5236");
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${appBlockCsp}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${sampleStyles}</style></head><body>${approvedHtml}</body></html>`;
+  return wrapDocument(approvedHtml, sampleStyles);
+}
+function wrapDocument(approvedHtml, styles) {
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${appBlockCsp}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${styles}</style></head><body>${approvedHtml}</body></html>`;
+}
+function generatedAppIssue(html) {
+  if (!html.trim()) return "\u6CA1\u6709\u53EF\u8FD0\u884C\u7684 HTML";
+  if (new TextEncoder().encode(html).length > 32e3) return "HTML \u8D85\u8FC7 32,000 \u5B57\u8282\uFF0C\u8BF7\u7CBE\u7B80\u540E\u91CD\u8BD5";
+  if (!validApprovedAppHtml(html) || /<\s*(?:meta|html|head|body|a|area|portal|embed|frame|frameset|fencedframe)\b/i.test(html) || /\b(?:src|href|srcset|action|formaction|ping|poster)\s*=|@import\b|\burl\s*\(\s*[^#]/i.test(html)) {
+    return "\u4EC5\u652F\u6301\u81EA\u5305\u542B\u7684 HTML \u7247\u6BB5\uFF0C\u8BF7\u79FB\u9664\u94FE\u63A5\u3001\u5916\u90E8\u8D44\u6E90\u3001\u5D4C\u5957\u9875\u9762\u6216\u8868\u5355";
+  }
+  return void 0;
+}
+function generatedAppDocument(html) {
+  const issue = generatedAppIssue(html);
+  if (issue) throw new Error(issue);
+  return wrapDocument(html, `
+    :root{color-scheme:light;font:15px/1.6 system-ui,sans-serif;color:#272723;background:white}
+    *{box-sizing:border-box}body{margin:0;padding:16px;overflow-wrap:anywhere}
+    button,input,select,textarea{font:inherit;max-width:100%}
+    svg,canvas{max-width:100%;display:block}
+  `);
 }
 
-// ui/components/media/app-block/AppBlock.tsx
+// ../react/src/components/media/app-block/AppBlock.tsx
 var import_jsx_runtime50 = require("react/jsx-runtime");
 function AppBlock({ request, adapter }) {
-  const sourceKey = `${request.messageId}\0${request.id}\0${request.html}`;
-  const latest = (0, import_react5.useRef)(sourceKey);
-  latest.current = sourceKey;
+  const review = adapter.authorizeAppBlock ? void 0 : adapter.reviewGeneratedAppBlock;
+  const sourceKey = JSON.stringify([!!review, request.messageId, request.id, request.title, request.html]);
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(AppSession, { request, adapter }, sourceKey);
+}
+function AppSession({ request, adapter }) {
+  const review = adapter.authorizeAppBlock ? void 0 : adapter.reviewGeneratedAppBlock;
   const attempt = (0, import_react5.useRef)(0);
-  const [session, setSession] = (0, import_react5.useState)(null);
+  (0, import_react5.useEffect)(() => () => {
+    attempt.current++;
+  }, []);
+  const [live, setSession] = (0, import_react5.useState)(null);
   const [status, setStatus] = (0, import_react5.useState)("\u7B49\u5F85\u660E\u786E\u70B9\u51FB\u8FD0\u884C");
-  const runLabel = request.id === "tetris-game-2026" ? "\u8FD0\u884C\u4FC4\u7F57\u65AF\u65B9\u5757" : request.id === "paint-demo-01" ? "\u8FD0\u884C\u4EA4\u4E92\u5F0F\u753B\u677F" : "\u8FD0\u884C\u5DF2\u5BA1\u9605\u5185\u5BB9";
-  const live = session?.sourceKey === sourceKey ? session : null;
+  const runLabel = review ? "\u67E5\u770B\u6E90\u7801\u5E76\u8FD0\u884C" : request.id === "tetris-game-2026" ? "\u8FD0\u884C\u4FC4\u7F57\u65AF\u65B9\u5757" : request.id === "paint-demo-01" ? "\u8FD0\u884C\u4EA4\u4E92\u5F0F\u753B\u677F" : "\u8FD0\u884C\u5DF2\u5BA1\u9605\u5185\u5BB9";
   const run = async () => {
     const current2 = ++attempt.current;
-    if (!adapter.authorizeAppBlock) {
+    if (!adapter.authorizeAppBlock && !review) {
       setStatus("\u5BBF\u4E3B\u672A\u914D\u7F6E\uFF1A\u6CA1\u6709\u53EF\u8FD0\u884C\u7684 AppBlock \u5BA1\u9605\u5668");
       return;
     }
-    setStatus("\u6B63\u5728\u6838\u5BF9\u5DF2\u5BA1\u9605\u6837\u672C\u2026");
+    setStatus(review ? "\u7B49\u5F85\u786E\u8BA4\u6E90\u7801\u2026" : "\u6B63\u5728\u6838\u5BF9\u5DF2\u5BA1\u9605\u6837\u672C\u2026");
     try {
-      const result = await adapter.authorizeAppBlock(request);
-      if (current2 !== attempt.current || latest.current !== sourceKey) return;
-      if (!result.ok || !result.html) {
-        setSession(null);
-        setStatus(result.message || "\u5F53\u524D\u5185\u5BB9\u672A\u7ECF\u5BA1\u9605\uFF0C\u4E0D\u80FD\u8FD0\u884C");
-        return;
-      }
-      const document2 = isolatedAppDocument(result.html);
-      setSession({ sourceKey, document: document2, sequence: (session?.sequence ?? 0) + 1 });
-      setStatus("\u9694\u79BB\u8FD0\u884C\u4E2D \xB7 \u7F51\u7EDC\u3001\u7236\u9875\u9762\u4E0E\u8D26\u53F7\u4E0D\u53EF\u8BBF\u95EE");
+      let document2;
+      if (adapter.authorizeAppBlock) {
+        const result = await adapter.authorizeAppBlock(request);
+        if (current2 !== attempt.current) return;
+        if (!result.ok || !result.html) {
+          setSession(null);
+          setStatus(result.message || "\u5F53\u524D\u5185\u5BB9\u672A\u7ECF\u5BA1\u9605\uFF0C\u4E0D\u80FD\u8FD0\u884C");
+          return;
+        }
+        document2 = isolatedAppDocument(result.html);
+      } else if (review) {
+        const snapshot = Object.freeze({ ...request });
+        const issue = generatedAppIssue(snapshot.html);
+        if (issue) {
+          setStatus(issue);
+          return;
+        }
+        const accepted = await review(snapshot);
+        if (current2 !== attempt.current) return;
+        if (accepted !== true) {
+          setStatus("\u5DF2\u53D6\u6D88\u8FD0\u884C");
+          return;
+        }
+        document2 = generatedAppDocument(snapshot.html);
+      } else return;
+      setSession({ document: document2, sequence: (live?.sequence ?? 0) + 1 });
+      setStatus("\u9694\u79BB\u8FD0\u884C\u4E2D \xB7 \u8BF7\u52FF\u8F93\u5165\u654F\u611F\u4FE1\u606F");
     } catch (error) {
       if (current2 === attempt.current) {
         setSession(null);
@@ -7034,27 +7077,27 @@ function AppBlock({ request, adapter }) {
     setSession({ ...live, sequence: live.sequence + 1 });
     setStatus("\u5DF2\u91CD\u542F\u9694\u79BB\u5B9E\u4F8B");
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("section", { className: `iui-app-block ${request.id === "paint-demo-01" ? "is-paint" : ""}`, "aria-label": `AppBlock ${request.title || request.id}`, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("section", { className: `iui-app-block ${review ? "is-generated" : request.id === "paint-demo-01" ? "is-paint" : ""}`, "aria-label": `AppBlock ${request.title || request.id}`, children: [
     /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "iui-app-block-head", children: [
       /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("strong", { children: request.title || "AppBlock" }),
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("small", { children: "\u672C\u5730\u53D7\u9650\u5BBF\u4E3B\u6F14\u793A \xB7 \u9700\u624B\u52A8\u8FD0\u884C" })
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("small", { children: review ? "AI \u751F\u6210\u7684 HTML \xB7 \u9700\u624B\u52A8\u8FD0\u884C" : "\u672C\u5730\u53D7\u9650\u5BBF\u4E3B\u6F14\u793A \xB7 \u9700\u624B\u52A8\u8FD0\u884C" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", { className: "iui-app-block-actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("button", { type: "button", onClick: () => void run(), disabled: !request.html, children: live ? "\u91CD\u65B0\u6838\u5BF9\u5E76\u8FD0\u884C" : runLabel }),
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("button", { type: "button", onClick: () => void run(), disabled: !request.html || Boolean(review && live), children: live ? review ? "\u8FD0\u884C\u4E2D" : "\u91CD\u65B0\u6838\u5BF9\u5E76\u8FD0\u884C" : runLabel }),
         /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("button", { type: "button", onClick: stop, disabled: !live, children: "\u505C\u6B62" }),
         /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("button", { type: "button", onClick: restart, disabled: !live, children: "\u91CD\u542F" })
       ] })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("p", { className: "iui-app-block-status", role: "status", children: [
       live ? "\u25CF " : "",
-      live ? status : session ? "\u5185\u5BB9\u5DF2\u53D8\u5316\uFF0C\u539F\u5B9E\u4F8B\u5DF2\u9694\u79BB\u505C\u6B62" : status
+      status
     ] }),
     live ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("iframe", { title: `${request.title || "AppBlock"} \u9694\u79BB\u5E94\u7528`, sandbox: "allow-scripts", referrerPolicy: "no-referrer", srcDoc: live.document }, `${request.messageId}:${live.sequence}`) : /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("div", { className: "iui-app-block-empty", children: "\u660E\u786E\u70B9\u51FB\u8FD0\u884C\u540E\u624D\u4F1A\u521B\u5EFA\u72EC\u7ACB\u6C99\u7BB1\u3002\u6539\u52A8\u6E90\u7801\u540E\u9700\u91CD\u65B0\u5BA1\u9605\u3002" })
   ] });
 }
 
-// ui/components/media/async-image/AsyncImage.tsx
+// ../react/src/components/media/async-image/AsyncImage.tsx
 var import_react6 = require("react");
 var import_jsx_runtime51 = require("react/jsx-runtime");
 function safeImageSource(src, nativeAttachment = false) {
@@ -7144,7 +7187,7 @@ function AsyncImageGroup({ queries, aspectRatio, layout, messageId, adapter }) {
   return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("div", { className: "iui-image-group", children: queries.map((query, index2) => /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(AsyncImage, { query, aspectRatio, messageId, adapter }, `${query}:${index2}`)) });
 }
 
-// ui/renderer/markdown.tsx
+// ../react/src/renderer/markdown.tsx
 var import_jsx_runtime52 = require("react/jsx-runtime");
 function renderMarkdownText(text) {
   const result = [], pattern = /(```[\s\S]*?```|~~~[\s\S]*?~~~|\*\*[^*]+\*\*|~~[^~]+~~|`[^`]+`|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
@@ -7168,7 +7211,7 @@ function renderMarkdownText(text) {
   return result;
 }
 
-// ui/renderer/Renderer.tsx
+// ../react/src/renderer/Renderer.tsx
 var import_jsx_runtime53 = require("react/jsx-runtime");
 var get = (a, scope, runtime) => {
   if (!a) return void 0;
@@ -7398,7 +7441,7 @@ function UIRenderer({ runtime, showPlainText = false, targets, themeMode = "ligh
   }
 }
 
-// services/reply-coordinator.ts
+// ../../services/reply-coordinator.ts
 function referencesReady(source, available) {
   let ast;
   try {
@@ -7503,7 +7546,7 @@ function parseReplyParts(source, messageId) {
   return { document: document2, regions };
 }
 
-// packages/dsh-plugin/src/segments.ts
+// src/segments.ts
 function splitReply(source, messageId) {
   const parsed = parseReplyParts(source, messageId);
   if (!parsed) return null;
@@ -7525,7 +7568,7 @@ function splitReply(source, messageId) {
   return { document: parsed.document, segments };
 }
 
-// node_modules/@deepseek-ai/dsh-util-workspace-path/lib/index.js
+// ../../node_modules/@deepseek-ai/dsh-util-workspace-path/lib/index.js
 var FILE_ADDRESS_PREFIX = "dsh-resource://file/";
 function isDriveSegment(segment) {
   return segment !== void 0 && /^[A-Za-z]:$/.test(segment);
@@ -7579,7 +7622,7 @@ function fileMediaUrl(base, path) {
   return new URL(`api/file?path=${encodeURIComponent(path)}`, base).href;
 }
 
-// packages/dsh-plugin/src/media.ts
+// src/media.ts
 var rasterFile = /\.(?:png|jpe?g|webp|gif)(?:[?#]|$)/iu;
 var invalidPath = /^[\\/]{2}|[\u0000-\u001f\u007f]/u;
 var scheme = /^[a-z][a-z0-9+.-]*:/iu;
@@ -7639,10 +7682,10 @@ function createDshMediaAdapter({ base, cwd, messageId, attachments, loadImage })
   } };
 }
 
-// ui/styles.css
-var styles_default = "/* Component styles: import from open-intelligent-ui/styles.css alongside the React UI package. */\n.iui-theme{min-height:100vh;background:var(--iui-background);color:var(--iui-text);font-family:var(--iui-font)}\n.iui-root{font-size:14px;line-height:1.55;white-space:pre-wrap}.iui-box,.iui-col,.iui-card,.iui-grid-item,.iui-flow-item,.iui-WritingBlock,.iui-carousel-item{display:flex;flex-direction:column;gap:8px;min-width:0}.iui-row,.iui-flow{display:flex;align-items:center;gap:8px;min-width:0}.iui-grid{display:grid;gap:8px}.iui-card{border:1px solid var(--iui-border);border-radius:12px;padding:14px}.iui-title{font-size:19px;line-height:1.2;letter-spacing:-.025em;margin:0;font-weight:750}.iui-caption{color:var(--iui-text-muted);font-size:12px}.iui-badge{display:inline-flex;background:var(--iui-surface-muted);border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap}.iui-label{font-size:12px;font-weight:700;color:var(--iui-text-muted)}.iui-icon{display:inline-block;min-width:1em;text-align:center;color:var(--iui-primary)}.iui-divider{border:0;border-top:1px solid var(--iui-border);width:100%;margin:5px 0}.iui-field{border:1px solid var(--iui-border);border-radius:8px;padding:9px 11px;min-width:0;max-width:100%;background:var(--iui-surface);color:var(--iui-text-muted);outline:none}.iui-field:focus{border-color:var(--iui-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--iui-primary) 18%,transparent)}.iui-slider{width:100%;accent-color:var(--iui-primary)}.iui-check{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.iui-check input{accent-color:var(--iui-primary)}.iui-radio-group{display:flex;gap:12px;flex-wrap:wrap}.iui-radio-group.vertical{flex-direction:column}.iui-button,.iui-pressable{border:0;border-radius:8px;padding:9px 13px;background:var(--iui-primary);color:var(--iui-surface);font-weight:700;font-size:12px;text-align:left}.iui-pressable{background:transparent;color:inherit}.iui-pressable:hover{background:var(--iui-surface-muted)}.iui-segments{display:flex;border:1px solid var(--iui-border);border-radius:9px;padding:3px;gap:3px}.iui-segments button{border:0;background:transparent;padding:6px 10px;border-radius:6px;color:var(--iui-text-muted);font-size:11px;font-weight:700}.iui-segments button.active{color:var(--iui-text-muted);background:var(--iui-surface-muted)}.iui-table{display:table;width:100%;border-collapse:collapse}.iui-table-row{display:table-row}.iui-table-cell{display:table-cell;border-bottom:1px solid var(--iui-border);padding:8px}.iui-list{padding-left:24px}.iui-code{overflow:auto;background:var(--iui-surface-muted);border-radius:9px;padding:12px}.iui-popover{position:relative}.iui-popover summary{cursor:pointer;list-style:none}.iui-popover-content{position:relative;z-index:2;background:var(--iui-surface-muted);border:1px solid var(--iui-border);border-radius:10px;box-shadow:0 12px 25px var(--iui-shadow);padding:10px;margin-top:8px}.iui-carousel{display:flex;align-items:center;gap:8px}.iui-carousel>div{flex:1;min-width:0}.iui-carousel>button{border:1px solid var(--iui-border);background:var(--iui-background);border-radius:7px;font-size:20px;color:var(--iui-primary)}.iui-chart svg{width:100%;height:auto;display:block}.iui-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--iui-text-muted)}.iui-legend span{display:flex;align-items:center;gap:4px}.iui-legend i{width:8px;height:8px;border-radius:2px}.iui-unavailable{padding:12px;border:1px dashed var(--iui-border);border-radius:8px;background:var(--iui-surface-muted);color:var(--iui-text-muted);font-size:12px}.iui-error{color:var(--iui-danger)}\n.iui-card,.iui-field,.iui-button,.iui-pressable,.iui-badge{border-radius:var(--iui-radius)}\n.iui-root :disabled{cursor:not-allowed;opacity:.55}\n.iui-box,.iui-col,.iui-card,.iui-grid-item,.iui-flow-item,.iui-carousel-item{gap:var(--iui-spacing)}\n@media(max-width:850px){.iui-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}\n@media(max-width:480px){.iui-grid{grid-template-columns:1fr!important}.iui-row{flex-wrap:wrap}}\n.iui-button.iui-outline{background:transparent;color:var(--iui-primary);border:1px solid var(--iui-primary)}\n.iui-button.iui-ghost{background:transparent;color:var(--iui-primary)}\n.iui-button:hover:not(:disabled){filter:brightness(.95)}\n.iui-app-block{border:1px solid var(--iui-border);border-radius:13px;overflow:hidden;background:var(--iui-surface)}\n.iui-app-block-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid var(--iui-border)}\n.iui-app-block-head>div:first-child{display:flex;flex-direction:column;gap:2px}.iui-app-block-head strong{font-size:13px}.iui-app-block-head small{font-size:10px;color:var(--iui-text-muted)}\n.iui-app-block-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.iui-app-block-actions button{border:1px solid var(--iui-border);border-radius:7px;background:var(--iui-surface-muted);color:var(--iui-text);padding:6px 8px;font-size:10px;font-weight:700}.iui-app-block-actions button:first-child{background:var(--iui-primary);border-color:var(--iui-primary);color:var(--iui-surface)}.iui-app-block-actions button:disabled{opacity:.4;cursor:default}\n.iui-app-block-status{margin:0;padding:8px 12px;background:var(--iui-surface-muted);color:var(--iui-text-muted);font-size:10px}.iui-app-block-empty{padding:36px 18px;text-align:center;color:var(--iui-text-muted);font-size:12px}\n.iui-app-block iframe{display:block;width:100%;height:770px;border:0;background:#111b2a}.iui-app-block.is-paint iframe{height:440px}\n@media(max-width:520px){.iui-app-block-head{align-items:flex-start;flex-direction:column}.iui-app-block-actions{justify-content:flex-start}}\n.iui-async-image{position:relative;display:block;max-width:100%;min-height:120px;margin:0;overflow:hidden;border:1px solid var(--iui-border);border-radius:var(--iui-radius);background:var(--iui-surface-muted)}\n.iui-async-image img{display:block;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .18s ease}\n.iui-async-image[data-image-status=ready] img{opacity:1}\n.iui-image-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:var(--iui-text-muted);font-size:12px;background:var(--iui-surface-muted)}\n.iui-async-image[data-image-status=error] .iui-image-status{color:var(--iui-danger)}\n.iui-image-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}\n.iui-image-carousel{min-width:0}.iui-image-controls{display:flex;align-items:center;justify-content:center;gap:18px;padding:6px;color:var(--iui-text-muted);font-size:12px}\n.iui-image-controls button{border:1px solid var(--iui-border);background:var(--iui-surface);color:var(--iui-primary);border-radius:7px;min-width:30px;height:28px;cursor:pointer}\n@media(max-width:520px){.iui-image-group{grid-template-columns:1fr}}\n\n/* Default component language: measured from the user's static ChatGPT UI capture.\n   Theme tokens stay on ThemeProvider so Studio and Citrus share the same geometry. */\n.iui-theme{min-width:0;min-height:0}\n.iui-root{min-width:0;container-type:inline-size;color:var(--iui-text);font-size:16px;line-height:1.625;overflow-wrap:break-word}\n.iui-root,.iui-root *,.iui-root *::before,.iui-root *::after{box-sizing:border-box}\n.iui-root :where(button,input,textarea,select){font-family:inherit}\n.iui-root :disabled{opacity:.42;cursor:not-allowed}\n.iui-root :where(button,input,textarea,select,summary):focus-visible{\n  outline:2px solid var(--iui-info);outline-offset:2px\n}\n\n/* Type is led by the 16/26 body, 18/28 heading and 14px secondary text. */\n.iui-text{min-width:0}\n.iui-title{margin:0;color:var(--iui-text);font-size:18px;line-height:1.55;letter-spacing:-.01em;font-weight:600}\n.iui-caption{color:var(--iui-text-muted);font-size:14px;line-height:1.3;font-weight:400}\n.iui-label{color:var(--iui-text);font-size:14px;line-height:1.45;font-weight:500}\n.iui-badge{\n  display:inline-flex;align-items:center;min-height:20px;width:max-content;max-width:100%;\n  padding:1px 8px;border-radius:999px;background:color-mix(in srgb,currentColor 11%,transparent);\n  color:var(--iui-text-muted);font-size:12px;line-height:18px;font-weight:500;letter-spacing:.015em\n}\n.iui-icon{color:var(--iui-primary)}\n.iui-code{\n  max-width:100%;margin:0;padding:12px 14px;overflow:auto;white-space:pre-wrap;\n  border:1px solid var(--iui-border);border-radius:10px;background:var(--iui-surface-muted);\n  color:var(--iui-text);font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace\n}\n.iui-root :not(pre)>code{\n  padding:2px 5px;border-radius:5px;background:var(--iui-surface-muted);\n  font: .86em/1.45 ui-monospace,SFMono-Regular,Menlo,monospace\n}\n.iui-root a{color:var(--iui-text);text-decoration-color:var(--iui-text-muted);text-underline-offset:3px}\n.iui-root a:hover{text-decoration-color:currentColor}\n.iui-root blockquote{\n  margin:2px 0;padding:5px 0 5px 16px;border-left:3px solid var(--iui-border);\n  color:var(--iui-text-muted)\n}\n.iui-list{margin:0;padding-left:24px}\n.iui-list li{padding-left:2px}\n\n/* Structure uses an eight-pixel default gap; explicit DSL gaps use the 4px theme unit. */\n.iui-box,.iui-col,.iui-card,.iui-grid-item,.iui-flow-item,.iui-WritingBlock,.iui-carousel-item{\n  gap:calc(var(--iui-spacing) * 2);min-width:0\n}\n.iui-row,.iui-flow,.iui-grid{gap:calc(var(--iui-spacing) * 2);min-width:0}\n.iui-card{\n  padding:16px;border:1px solid var(--iui-border);\n  border-radius:calc(var(--iui-radius) + 8px);background:var(--iui-surface);\n  box-shadow:none\n}\n.iui-divider{margin:4px 0;border-top-color:var(--iui-border)}\n\n/* Native form controls keep their semantics while matching the captured 40px fields. */\n.iui-field{\n  min-width:0;min-height:40px;max-width:100%;padding:8px 14px;\n  border:1px solid var(--iui-border);border-radius:10px;background:var(--iui-surface);\n  color:var(--iui-text);font-size:16px;line-height:22px;box-shadow:none;\n  transition:border-color .15s ease,box-shadow .15s ease\n}\n.iui-field::placeholder{color:var(--iui-text-muted);opacity:.7}\n.iui-field:hover:not(:disabled){border-color:color-mix(in srgb,var(--iui-text) 24%,var(--iui-border))}\n.iui-field:focus{border-color:var(--iui-info);box-shadow:0 0 0 3px color-mix(in srgb,var(--iui-info) 12%,transparent)}\n.iui-root textarea.iui-field{min-height:64px;padding:10px 14px;line-height:1.5;resize:vertical}\n.iui-root select.iui-field{padding-right:28px}\n.iui-check{min-height:24px;gap:9px;color:var(--iui-text);font-size:16px;line-height:24px}\n.iui-check input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--iui-primary);cursor:pointer}\n.iui-radio-group{gap:12px 16px}\n.iui-radio-group.vertical{gap:8px}\n.iui-slider{display:block;width:100%;height:24px;margin:0;accent-color:var(--iui-primary);cursor:pointer}\n.iui-slider::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:var(--iui-surface-tertiary)}\n.iui-slider::-webkit-slider-thumb{\n  appearance:none;width:20px;height:20px;margin-top:-6px;border:1px solid var(--iui-border);\n  border-radius:50%;background:var(--iui-surface);box-shadow:0 1px 3px #0000001c\n}\n.iui-slider:focus-visible{outline:2px solid var(--iui-info);outline-offset:3px;border-radius:999px}\n\n/* Buttons and selectable rows use quiet surfaces with a visible keyboard ring. */\n.iui-button{\n  display:inline-flex;align-items:center;justify-content:center;min-height:36px;max-width:100%;\n  padding:7px 16px;border:1px solid var(--iui-primary);border-radius:999px;\n  background:var(--iui-primary);color:var(--iui-surface);\n  font-size:14px;line-height:20px;font-weight:500;text-align:center;cursor:pointer;\n  transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease\n}\n.iui-button:hover:not(:disabled){filter:none;background:color-mix(in srgb,var(--iui-primary) 84%,var(--iui-surface))}\n.iui-button.iui-outline{border-color:var(--iui-border);background:var(--iui-surface);color:var(--iui-text)}\n.iui-button.iui-outline:hover:not(:disabled){background:var(--iui-surface-muted);border-color:var(--iui-text-muted)}\n.iui-button.iui-ghost{border-color:transparent;background:transparent;color:var(--iui-text)}\n.iui-button.iui-ghost:hover:not(:disabled){background:var(--iui-surface-muted)}\n.iui-pressable{\n  max-width:100%;padding:8px;border:0;border-radius:8px;background:transparent;\n  color:var(--iui-text);font-size:inherit;line-height:inherit;font-weight:inherit;\n  text-align:inherit;cursor:pointer;transition:background-color .15s ease\n}\n.iui-pressable:hover:not(:disabled){background:var(--iui-surface-muted)}\n.iui-segments{max-width:100%;gap:2px;padding:3px;border:0;border-radius:999px;background:var(--iui-surface-muted)}\n.iui-segments button{\n  min-height:30px;padding:5px 12px;border:0;border-radius:999px;background:transparent;\n  color:var(--iui-text-muted);font-size:14px;line-height:20px;font-weight:500;cursor:pointer\n}\n.iui-segments button:hover:not(:disabled){color:var(--iui-text);background:color-mix(in srgb,var(--iui-surface) 55%,transparent)}\n.iui-segments button.active{color:var(--iui-text);background:var(--iui-surface);box-shadow:0 1px 3px #00000014}\n\n/* Data and overlays rely on borders and spacing instead of deep shadows. */\n.iui-table{max-width:100%;border-collapse:collapse;font-size:14px;line-height:20px}\n.iui-table-cell{padding:10px 12px;border-bottom:1px solid var(--iui-border);vertical-align:top}\n.iui-table-cell:first-child{padding-left:0}\n.iui-table-cell:last-child{padding-right:0}\n.iui-popover summary{border-radius:8px}\n.iui-popover-content{\n  margin-top:8px;padding:12px;border:1px solid var(--iui-border);\n  border-radius:var(--iui-radius);background:var(--iui-surface);box-shadow:var(--iui-shadow)\n}\n.iui-carousel>button,.iui-image-controls button{\n  display:grid;place-items:center;min-width:32px;height:32px;border:1px solid var(--iui-border);\n  border-radius:50%;background:var(--iui-surface);color:var(--iui-text);cursor:pointer\n}\n.iui-carousel>button:hover:not(:disabled),.iui-image-controls button:hover:not(:disabled){background:var(--iui-surface-muted)}\n.iui-legend{font-size:12px;line-height:1.4}\n.iui-axis-label{color:var(--iui-text-muted);font-size:12px}\n.iui-unavailable{\n  padding:12px 14px;border:1px dashed var(--iui-border);border-radius:10px;\n  background:var(--iui-surface-muted);color:var(--iui-text-muted);font-size:14px;line-height:1.5\n}\n\n/* Media preserves the restricted host behavior while sharing the same surface. */\n.iui-app-block{border-radius:var(--iui-radius);box-shadow:none}\n.iui-app-block-head{padding:14px 16px}\n.iui-app-block-head strong{font-size:14px;font-weight:600}\n.iui-app-block-head small{font-size:12px}\n.iui-app-block-actions button{min-height:30px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:500}\n.iui-app-block-status{padding:9px 16px;font-size:12px}\n.iui-app-block-empty{font-size:14px}\n.iui-async-image{border-color:var(--iui-border);border-radius:var(--iui-radius);background:var(--iui-surface-muted)}\n.iui-image-status{font-size:14px}\n.iui-image-group{gap:calc(var(--iui-spacing) * 2)}\n\n@container (max-width:520px){\n  .iui-grid,.iui-image-group{grid-template-columns:1fr!important}\n  .iui-row{flex-wrap:wrap}\n}\n@media(max-width:480px){\n  .iui-root{font-size:16px}\n  .iui-segments{flex-wrap:wrap;border-radius:16px}\n  .iui-segments button{flex:1 1 auto}\n}\n";
+// ../react/src/styles.css
+var styles_default = "/* Component styles: import from open-intelligent-ui/styles.css alongside the React UI package. */\n.iui-theme{min-height:100vh;background:var(--iui-background);color:var(--iui-text);font-family:var(--iui-font)}\n.iui-root{font-size:14px;line-height:1.55;white-space:pre-wrap}.iui-box,.iui-col,.iui-card,.iui-grid-item,.iui-flow-item,.iui-WritingBlock,.iui-carousel-item{display:flex;flex-direction:column;gap:8px;min-width:0}.iui-row,.iui-flow{display:flex;align-items:center;gap:8px;min-width:0}.iui-grid{display:grid;gap:8px}.iui-card{border:1px solid var(--iui-border);border-radius:12px;padding:14px}.iui-title{font-size:19px;line-height:1.2;letter-spacing:-.025em;margin:0;font-weight:750}.iui-caption{color:var(--iui-text-muted);font-size:12px}.iui-badge{display:inline-flex;background:var(--iui-surface-muted);border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap}.iui-label{font-size:12px;font-weight:700;color:var(--iui-text-muted)}.iui-icon{display:inline-block;min-width:1em;text-align:center;color:var(--iui-primary)}.iui-divider{border:0;border-top:1px solid var(--iui-border);width:100%;margin:5px 0}.iui-field{border:1px solid var(--iui-border);border-radius:8px;padding:9px 11px;min-width:0;max-width:100%;background:var(--iui-surface);color:var(--iui-text-muted);outline:none}.iui-field:focus{border-color:var(--iui-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--iui-primary) 18%,transparent)}.iui-slider{width:100%;accent-color:var(--iui-primary)}.iui-check{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.iui-check input{accent-color:var(--iui-primary)}.iui-radio-group{display:flex;gap:12px;flex-wrap:wrap}.iui-radio-group.vertical{flex-direction:column}.iui-button,.iui-pressable{border:0;border-radius:8px;padding:9px 13px;background:var(--iui-primary);color:var(--iui-surface);font-weight:700;font-size:12px;text-align:left}.iui-pressable{background:transparent;color:inherit}.iui-pressable:hover{background:var(--iui-surface-muted)}.iui-segments{display:flex;border:1px solid var(--iui-border);border-radius:9px;padding:3px;gap:3px}.iui-segments button{border:0;background:transparent;padding:6px 10px;border-radius:6px;color:var(--iui-text-muted);font-size:11px;font-weight:700}.iui-segments button.active{color:var(--iui-text-muted);background:var(--iui-surface-muted)}.iui-table{display:table;width:100%;border-collapse:collapse}.iui-table-row{display:table-row}.iui-table-cell{display:table-cell;border-bottom:1px solid var(--iui-border);padding:8px}.iui-list{padding-left:24px}.iui-code{overflow:auto;background:var(--iui-surface-muted);border-radius:9px;padding:12px}.iui-popover{position:relative}.iui-popover summary{cursor:pointer;list-style:none}.iui-popover-content{position:relative;z-index:2;background:var(--iui-surface-muted);border:1px solid var(--iui-border);border-radius:10px;box-shadow:0 12px 25px var(--iui-shadow);padding:10px;margin-top:8px}.iui-carousel{display:flex;align-items:center;gap:8px}.iui-carousel>div{flex:1;min-width:0}.iui-carousel>button{border:1px solid var(--iui-border);background:var(--iui-background);border-radius:7px;font-size:20px;color:var(--iui-primary)}.iui-chart svg{width:100%;height:auto;display:block}.iui-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--iui-text-muted)}.iui-legend span{display:flex;align-items:center;gap:4px}.iui-legend i{width:8px;height:8px;border-radius:2px}.iui-unavailable{padding:12px;border:1px dashed var(--iui-border);border-radius:8px;background:var(--iui-surface-muted);color:var(--iui-text-muted);font-size:12px}.iui-error{color:var(--iui-danger)}\n.iui-card,.iui-field,.iui-button,.iui-pressable,.iui-badge{border-radius:var(--iui-radius)}\n.iui-root :disabled{cursor:not-allowed;opacity:.55}\n.iui-box,.iui-col,.iui-card,.iui-grid-item,.iui-flow-item,.iui-carousel-item{gap:var(--iui-spacing)}\n@media(max-width:850px){.iui-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}\n@media(max-width:480px){.iui-grid{grid-template-columns:1fr!important}.iui-row{flex-wrap:wrap}}\n.iui-button.iui-outline{background:transparent;color:var(--iui-primary);border:1px solid var(--iui-primary)}\n.iui-button.iui-ghost{background:transparent;color:var(--iui-primary)}\n.iui-button:hover:not(:disabled){filter:brightness(.95)}\n.iui-app-block{border:1px solid var(--iui-border);border-radius:13px;overflow:hidden;background:var(--iui-surface)}\n.iui-app-block-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid var(--iui-border)}\n.iui-app-block-head>div:first-child{display:flex;flex-direction:column;gap:2px}.iui-app-block-head strong{font-size:13px}.iui-app-block-head small{font-size:10px;color:var(--iui-text-muted)}\n.iui-app-block-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.iui-app-block-actions button{border:1px solid var(--iui-border);border-radius:7px;background:var(--iui-surface-muted);color:var(--iui-text);padding:6px 8px;font-size:10px;font-weight:700}.iui-app-block-actions button:first-child{background:var(--iui-primary);border-color:var(--iui-primary);color:var(--iui-surface)}.iui-app-block-actions button:disabled{opacity:.4;cursor:default}\n.iui-app-block-status{margin:0;padding:8px 12px;background:var(--iui-surface-muted);color:var(--iui-text-muted);font-size:10px}.iui-app-block-empty{padding:36px 18px;text-align:center;color:var(--iui-text-muted);font-size:12px}\n.iui-app-block iframe{display:block;width:100%;height:770px;border:0;background:#111b2a}.iui-app-block.is-paint iframe{height:440px}\n@media(max-width:520px){.iui-app-block-head{align-items:flex-start;flex-direction:column}.iui-app-block-actions{justify-content:flex-start}}\n.iui-async-image{position:relative;display:block;max-width:100%;min-height:120px;margin:0;overflow:hidden;border:1px solid var(--iui-border);border-radius:var(--iui-radius);background:var(--iui-surface-muted)}\n.iui-async-image img{display:block;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .18s ease}\n.iui-async-image[data-image-status=ready] img{opacity:1}\n.iui-image-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:var(--iui-text-muted);font-size:12px;background:var(--iui-surface-muted)}\n.iui-async-image[data-image-status=error] .iui-image-status{color:var(--iui-danger)}\n.iui-image-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}\n.iui-image-carousel{min-width:0}.iui-image-controls{display:flex;align-items:center;justify-content:center;gap:18px;padding:6px;color:var(--iui-text-muted);font-size:12px}\n.iui-image-controls button{border:1px solid var(--iui-border);background:var(--iui-surface);color:var(--iui-primary);border-radius:7px;min-width:30px;height:28px;cursor:pointer}\n@media(max-width:520px){.iui-image-group{grid-template-columns:1fr}}\n\n/* Default component language: measured from the user's static ChatGPT UI capture.\n   Theme tokens stay on ThemeProvider so Studio and Citrus share the same geometry. */\n.iui-theme{min-width:0;min-height:0}\n.iui-root{min-width:0;container-type:inline-size;color:var(--iui-text);font-size:16px;line-height:1.625;overflow-wrap:break-word}\n.iui-root,.iui-root *,.iui-root *::before,.iui-root *::after{box-sizing:border-box}\n.iui-root :where(button,input,textarea,select){font-family:inherit}\n.iui-root :disabled{opacity:.42;cursor:not-allowed}\n.iui-root :where(button,input,textarea,select,summary):focus-visible{\n  outline:2px solid var(--iui-info);outline-offset:2px\n}\n\n/* Type is led by the 16/26 body, 18/28 heading and 14px secondary text. */\n.iui-text{min-width:0}\n.iui-title{margin:0;color:var(--iui-text);font-size:18px;line-height:1.55;letter-spacing:-.01em;font-weight:600}\n.iui-caption{color:var(--iui-text-muted);font-size:14px;line-height:1.3;font-weight:400}\n.iui-label{color:var(--iui-text);font-size:14px;line-height:1.45;font-weight:500}\n.iui-badge{\n  display:inline-flex;align-items:center;min-height:20px;width:max-content;max-width:100%;\n  padding:1px 8px;border-radius:999px;background:color-mix(in srgb,currentColor 11%,transparent);\n  color:var(--iui-text-muted);font-size:12px;line-height:18px;font-weight:500;letter-spacing:.015em\n}\n.iui-icon{color:var(--iui-primary)}\n.iui-code{\n  max-width:100%;margin:0;padding:12px 14px;overflow:auto;white-space:pre-wrap;\n  border:1px solid var(--iui-border);border-radius:10px;background:var(--iui-surface-muted);\n  color:var(--iui-text);font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace\n}\n.iui-root :not(pre)>code{\n  padding:2px 5px;border-radius:5px;background:var(--iui-surface-muted);\n  font: .86em/1.45 ui-monospace,SFMono-Regular,Menlo,monospace\n}\n.iui-root a{color:var(--iui-text);text-decoration-color:var(--iui-text-muted);text-underline-offset:3px}\n.iui-root a:hover{text-decoration-color:currentColor}\n.iui-root blockquote{\n  margin:2px 0;padding:5px 0 5px 16px;border-left:3px solid var(--iui-border);\n  color:var(--iui-text-muted)\n}\n.iui-list{margin:0;padding-left:24px}\n.iui-list li{padding-left:2px}\n\n/* Structure uses an eight-pixel default gap; explicit DSL gaps use the 4px theme unit. */\n.iui-box,.iui-col,.iui-card,.iui-grid-item,.iui-flow-item,.iui-WritingBlock,.iui-carousel-item{\n  gap:calc(var(--iui-spacing) * 2);min-width:0\n}\n.iui-row,.iui-flow,.iui-grid{gap:calc(var(--iui-spacing) * 2);min-width:0}\n.iui-card{\n  padding:16px;border:1px solid var(--iui-border);\n  border-radius:calc(var(--iui-radius) + 8px);background:var(--iui-surface);\n  box-shadow:none\n}\n.iui-divider{margin:4px 0;border-top-color:var(--iui-border)}\n\n/* Native form controls keep their semantics while matching the captured 40px fields. */\n.iui-field{\n  min-width:0;min-height:40px;max-width:100%;padding:8px 14px;\n  border:1px solid var(--iui-border);border-radius:10px;background:var(--iui-surface);\n  color:var(--iui-text);font-size:16px;line-height:22px;box-shadow:none;\n  transition:border-color .15s ease,box-shadow .15s ease\n}\n.iui-field::placeholder{color:var(--iui-text-muted);opacity:.7}\n.iui-field:hover:not(:disabled){border-color:color-mix(in srgb,var(--iui-text) 24%,var(--iui-border))}\n.iui-field:focus{border-color:var(--iui-info);box-shadow:0 0 0 3px color-mix(in srgb,var(--iui-info) 12%,transparent)}\n.iui-root textarea.iui-field{min-height:64px;padding:10px 14px;line-height:1.5;resize:vertical}\n.iui-root select.iui-field{padding-right:28px}\n.iui-check{min-height:24px;gap:9px;color:var(--iui-text);font-size:16px;line-height:24px}\n.iui-check input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--iui-primary);cursor:pointer}\n.iui-radio-group{gap:12px 16px}\n.iui-radio-group.vertical{gap:8px}\n.iui-slider{display:block;width:100%;height:24px;margin:0;accent-color:var(--iui-primary);cursor:pointer}\n.iui-slider::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:var(--iui-surface-tertiary)}\n.iui-slider::-webkit-slider-thumb{\n  appearance:none;width:20px;height:20px;margin-top:-6px;border:1px solid var(--iui-border);\n  border-radius:50%;background:var(--iui-surface);box-shadow:0 1px 3px #0000001c\n}\n.iui-slider:focus-visible{outline:2px solid var(--iui-info);outline-offset:3px;border-radius:999px}\n\n/* Buttons and selectable rows use quiet surfaces with a visible keyboard ring. */\n.iui-button{\n  display:inline-flex;align-items:center;justify-content:center;min-height:36px;max-width:100%;\n  padding:7px 16px;border:1px solid var(--iui-primary);border-radius:999px;\n  background:var(--iui-primary);color:var(--iui-surface);\n  font-size:14px;line-height:20px;font-weight:500;text-align:center;cursor:pointer;\n  transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease\n}\n.iui-button:hover:not(:disabled){filter:none;background:color-mix(in srgb,var(--iui-primary) 84%,var(--iui-surface))}\n.iui-button.iui-outline{border-color:var(--iui-border);background:var(--iui-surface);color:var(--iui-text)}\n.iui-button.iui-outline:hover:not(:disabled){background:var(--iui-surface-muted);border-color:var(--iui-text-muted)}\n.iui-button.iui-ghost{border-color:transparent;background:transparent;color:var(--iui-text)}\n.iui-button.iui-ghost:hover:not(:disabled){background:var(--iui-surface-muted)}\n.iui-pressable{\n  max-width:100%;padding:8px;border:0;border-radius:8px;background:transparent;\n  color:var(--iui-text);font-size:inherit;line-height:inherit;font-weight:inherit;\n  text-align:inherit;cursor:pointer;transition:background-color .15s ease\n}\n.iui-pressable:hover:not(:disabled){background:var(--iui-surface-muted)}\n.iui-segments{max-width:100%;gap:2px;padding:3px;border:0;border-radius:999px;background:var(--iui-surface-muted)}\n.iui-segments button{\n  min-height:30px;padding:5px 12px;border:0;border-radius:999px;background:transparent;\n  color:var(--iui-text-muted);font-size:14px;line-height:20px;font-weight:500;cursor:pointer\n}\n.iui-segments button:hover:not(:disabled){color:var(--iui-text);background:color-mix(in srgb,var(--iui-surface) 55%,transparent)}\n.iui-segments button.active{color:var(--iui-text);background:var(--iui-surface);box-shadow:0 1px 3px #00000014}\n\n/* Data and overlays rely on borders and spacing instead of deep shadows. */\n.iui-table{max-width:100%;border-collapse:collapse;font-size:14px;line-height:20px}\n.iui-table-cell{padding:10px 12px;border-bottom:1px solid var(--iui-border);vertical-align:top}\n.iui-table-cell:first-child{padding-left:0}\n.iui-table-cell:last-child{padding-right:0}\n.iui-popover summary{border-radius:8px}\n.iui-popover-content{\n  margin-top:8px;padding:12px;border:1px solid var(--iui-border);\n  border-radius:var(--iui-radius);background:var(--iui-surface);box-shadow:var(--iui-shadow)\n}\n.iui-carousel>button,.iui-image-controls button{\n  display:grid;place-items:center;min-width:32px;height:32px;border:1px solid var(--iui-border);\n  border-radius:50%;background:var(--iui-surface);color:var(--iui-text);cursor:pointer\n}\n.iui-carousel>button:hover:not(:disabled),.iui-image-controls button:hover:not(:disabled){background:var(--iui-surface-muted)}\n.iui-legend{font-size:12px;line-height:1.4}\n.iui-axis-label{color:var(--iui-text-muted);font-size:12px}\n.iui-unavailable{\n  padding:12px 14px;border:1px dashed var(--iui-border);border-radius:10px;\n  background:var(--iui-surface-muted);color:var(--iui-text-muted);font-size:14px;line-height:1.5\n}\n\n/* Media preserves the restricted host behavior while sharing the same surface. */\n.iui-app-block{border-radius:var(--iui-radius);box-shadow:none}\n.iui-app-block-head{padding:14px 16px}\n.iui-app-block-head strong{font-size:14px;font-weight:600}\n.iui-app-block-head small{font-size:12px}\n.iui-app-block-actions button{min-height:30px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:500}\n.iui-app-block-status{padding:9px 16px;font-size:12px}\n.iui-app-block-empty{font-size:14px}\n.iui-async-image{border-color:var(--iui-border);border-radius:var(--iui-radius);background:var(--iui-surface-muted)}\n.iui-image-status{font-size:14px}\n.iui-image-group{gap:calc(var(--iui-spacing) * 2)}\n\n@container (max-width:520px){\n  .iui-grid,.iui-image-group{grid-template-columns:1fr!important}\n  .iui-row{flex-wrap:wrap}\n}\n@media(max-width:480px){\n  .iui-root{font-size:16px}\n  .iui-segments{flex-wrap:wrap;border-radius:16px}\n  .iui-segments button{flex:1 1 auto}\n}\n.iui-app-block.is-generated iframe{height:420px;background:white}\n.iui-app-block.is-generated .iui-app-block-head{flex-wrap:wrap}\n";
 
-// packages/dsh-plugin/src/client.tsx
+// src/client.tsx
 var import_jsx_runtime54 = require("react/jsx-runtime");
 var inject = ["slots", "configForms"];
 var namespace = "open-intelligent-ui";

@@ -1,14 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { parseDsl, registry, Runtime, type Diagnostic, type HostAction, type HostAdapter } from '../../protocol';
-import { UIRenderer } from '../../packages/react-ui';
-import { ThemeProvider, type ThemeName, type ThemeMode } from '../../ui/theme';
+import { parseDsl, registry, Runtime, type Diagnostic, type HostAction, type HostAdapter } from '../../packages/core/src';
+import { UIRenderer } from '@open-intelligent-ui/react';
+import { ThemeProvider, type ThemeName, type ThemeMode } from '@open-intelligent-ui/react';
 import { demos } from './demo-data';
 import { authorizeReviewedApp } from './reviewed-apps';
 import { createProjectMediaHost } from '../../services/project-media-host';
 import bannerUrl from '../../docs/assets/readme-banner.png?url';
 import iconUrl from '../../packages/chrome-extension/icons/icon-128.png?url';
-import '../../ui/styles.css';
+import '@open-intelligent-ui/react/styles.css';
 import './style.css';
 
 type PendingAction={action:HostAction;resolve:(result:{ok:boolean;message?:string})=>void};

@@ -1,5 +1,5 @@
 import React from 'react';
-import { safeUrl } from '../../protocol/index.js';
+import { safeUrl } from '@open-intelligent-ui/core';
 /** Deliberately small Markdown subset. React escapes all text; raw HTML is never inserted. */
 export function renderMarkdownText(text:string):React.ReactNode[]{
   const result:React.ReactNode[]=[],pattern=/(```[\s\S]*?```|~~~[\s\S]*?~~~|\*\*[^*]+\*\*|~~[^~]+~~|`[^`]+`|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;let last=0,m:RegExpExecArray|null,index=0;

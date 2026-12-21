@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { registry } from '../protocol';
+import { registry } from '../packages/core/src';
 import { categories, coverageComplete, galleryDocument, hintFor, usageFor } from './gallery-data';
 
 test('参考名称逐项映射到可展示卡和属性说明',()=>{

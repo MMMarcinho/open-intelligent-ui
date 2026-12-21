@@ -22,5 +22,32 @@ export function validApprovedAppHtml(html:string):boolean {
 
 export function isolatedAppDocument(approvedHtml:string):string {
   if(!validApprovedAppHtml(approvedHtml))throw new Error('AppBlock 宿主内容未通过静态限制');
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${appBlockCsp}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${sampleStyles}</style></head><body>${approvedHtml}</body></html>`;
+  return wrapDocument(approvedHtml,sampleStyles);
+}
+
+function wrapDocument(approvedHtml:string,styles:string):string {
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${appBlockCsp}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${styles}</style></head><body>${approvedHtml}</body></html>`;
+}
+
+// 静态检查只排除明显不适用的片段。是否信任这次输入由宿主逐次决定。
+export function generatedAppIssue(html:string):string | undefined {
+  if (!html.trim()) return '没有可运行的 HTML';
+  if (new TextEncoder().encode(html).length > 32_000) return 'HTML 超过 32,000 字节，请精简后重试';
+  if (!validApprovedAppHtml(html) ||
+      /<\s*(?:meta|html|head|body|a|area|portal|embed|frame|frameset|fencedframe)\b/i.test(html) ||
+      /\b(?:src|href|srcset|action|formaction|ping|poster)\s*=|@import\b|\burl\s*\(\s*[^#]/i.test(html)) {
+    return '仅支持自包含的 HTML 片段，请移除链接、外部资源、嵌套页面或表单';
+  }
+  return undefined;
+}
+
+export function generatedAppDocument(html:string):string {
+  const issue=generatedAppIssue(html);
+  if(issue) throw new Error(issue);
+  return wrapDocument(html,`
+    :root{color-scheme:light;font:15px/1.6 system-ui,sans-serif;color:#272723;background:white}
+    *{box-sizing:border-box}body{margin:0;padding:16px;overflow-wrap:anywhere}
+    button,input,select,textarea{font:inherit;max-width:100%}
+    svg,canvas{max-width:100%;display:block}
+  `);
 }

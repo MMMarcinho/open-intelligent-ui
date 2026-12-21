@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseDsl } from '../protocol/index.js';
+import { parseDsl } from '../packages/core/src/index.js';
 import { createProjectMediaHost, projectImageQueries } from '../services/project-media-host.js';
 
 const request = (query: string) => ({ kind: 'AsyncImage', query, props: {}, messageId: 'media-test' });

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import type { HostAdapter, Value } from '../../../../protocol/types.js';
-import { safeCssSize } from '../../../../protocol/registry.js';
+import type { HostAdapter, Value } from '@open-intelligent-ui/core';
+import { safeCssSize } from '@open-intelligent-ui/core';
 import { UnconfiguredHost } from '../unconfigured-host/UnconfiguredHost.js';
 
 type ImageResource = { src: string; alt: string; width?: number; height?: number };

@@ -10,6 +10,6 @@
 | 按钮约 36px 高、14px 中字重；输入约 40px 高、16px 字体；圆形勾选/单选 20px | 统一原生按钮、输入、多行输入、下拉、单选、勾选、滑块、分段选择的尺寸和焦点态 |
 | 徽标 12px/20px、柔和底色；可点行约 8px 圆角，表格强调水平分隔 | 对应调整徽标、Pressable、表格、代码区、弹出层及媒体表面 |
 
-共享样式在 [`ui/styles.css`](../ui/styles.css)，颜色与主题参数在 [`ui/theme/index.tsx`](../ui/theme/index.tsx)，协议尺寸和间距映射在 [`ui/renderer/Renderer.tsx`](../ui/renderer/Renderer.tsx)。Gallery、组装演示和扩展回复渲染都使用这套组件样式。Citrus 仍保留独立字族、配色和圆角。没有引入外部字体或运行依赖，也没有修改协议语法、事件执行或媒体资源权限。
+共享样式在 [`packages/react/src/styles.css`](../packages/react/src/styles.css)，颜色与主题参数在 [`packages/react/src/theme/index.tsx`](../packages/react/src/theme/index.tsx)，协议尺寸和间距映射在 [`packages/react/src/renderer/Renderer.tsx`](../packages/react/src/renderer/Renderer.tsx)。Gallery、组装演示和扩展回复渲染都使用这套组件样式。Citrus 仍保留独立字族、配色和圆角。没有引入外部字体或运行依赖，也没有修改协议语法、事件执行或媒体资源权限。
 
 验证范围：本地构建后的 gallery 和 benchmark、费用计算器、图片演示在隔离 Chrome 中检查桌面与 390px 宽度；检查了 Studio 明暗、Citrus 浅色、焦点可见环、悬停、禁用、解析错误和水平溢出。真实 ChatGPT 页面只作为静态样式参考，真实 DeepSeek 网站仍需安装后验证。

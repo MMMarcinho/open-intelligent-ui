@@ -1,5 +1,5 @@
 import { parseReplyParts } from '../../../services/reply-coordinator.js';
-import type { Document } from '../../../protocol/index.js';
+import type { Document } from '@open-intelligent-ui/core';
 
 export type ReplySegment =
   | { kind: 'markdown'; text: string }

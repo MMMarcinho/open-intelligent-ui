@@ -64,7 +64,10 @@ test('browser composer mode controls rendering and persists across assistant upd
       MutationObserver: dom.window.MutationObserver,
       TextEncoder, TextDecoder, URL,
     });
-    assert.equal(entry?.id, 'open-intelligent-ui-dsh-plugin');
+    const { name } = JSON.parse(readFileSync(new URL('../packages/dsh-plugin/package.json', import.meta.url), 'utf8'));
+    assert.equal(name, 'open-intelligent-ui-dsh-plugin');
+    assert.equal(entry?.id, name);
+    assert.match(readFileSync(new URL('../packages/dsh-plugin/cordis.patch.yml', import.meta.url), 'utf8'), /name: open-intelligent-ui-dsh-plugin/);
     const plugin = entry!.factory((name: string) => name === '@deepseek-ai/dsh-client-ui-primitives'
       ? {
           MarkdownText: ({ text }: { text: string }) => React.createElement('span', { 'data-markdown': '' }, text),

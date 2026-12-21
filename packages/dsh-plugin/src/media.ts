@@ -1,7 +1,7 @@
 import { fileMediaUrl, parseFileAddress, resolveWorkspacePath } from '@deepseek-ai/dsh-util-workspace-path';
 import type { AssistantBlock } from '@deepseek-ai/dsh-client-ui-chat/client';
 import type { MessageImageLoader } from '@deepseek-ai/dsh-client-ui-conversation/client';
-import type { HostAdapter, Value } from '../../../protocol/types.js';
+import type { HostAdapter, Value } from '@open-intelligent-ui/core';
 
 type ImageRef = Extract<AssistantBlock, { kind: 'image' }>['attachment'];
 type MediaContext = {

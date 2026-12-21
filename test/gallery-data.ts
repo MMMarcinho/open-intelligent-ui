@@ -1,4 +1,4 @@
-import { registry, type Attribute, type Declaration, type Document, type Node } from '../protocol';
+import { registry, type Attribute, type Declaration, type Document, type Node } from '../packages/core/src';
 const span={start:0,end:0};
 const text=(value:string):Node=>({kind:'text',text:value,span});
 const value=(source:string):Node=>({kind:'expression',source,span});

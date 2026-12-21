@@ -1,7 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { Runtime, type Document as ProtocolDocument, type HostAdapter } from '../protocol/index.js';
-import { UIRenderer } from '../ui/renderer/Renderer.js';
+import { Runtime, type Document as ProtocolDocument, type HostAdapter } from '@open-intelligent-ui/core';
+import { UIRenderer } from '@open-intelligent-ui/react';
 import type { CreateReplyView } from './reply-coordinator.js';
 
 /** One React root and one protocol runtime for the life of a mounted reply. */

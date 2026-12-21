@@ -9,8 +9,8 @@
  *
  * 安全:本函数不执行 DSL 中的任何代码;事件形状由白名单校验;文本全部转义。
  */
-import { parseDsl } from '../../protocol/parser.js';
-import type { Document } from '../../protocol/types.js';
+import { parseDsl } from '@open-intelligent-ui/core';
+import type { Document } from '@open-intelligent-ui/core';
 import { evalLiteral, renderNode, type RenderContext } from './components.js';
 import { createWidgetRuntime } from './runtime.js';
 import { DEFAULT_COMPONENT_CSS, MUSE_APP_THEME_CSS } from './theme.js';

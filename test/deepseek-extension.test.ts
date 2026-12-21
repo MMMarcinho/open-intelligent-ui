@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { SiteAdapterRegistry } from '../services/adapter-registry.js';
 import { DeepSeekAdapter, readDeepSeekReply } from '../services/adapters/deepseek.js';
 import { ReplyCoordinator, parseReply, parseReplyParts, type CreateReplyView } from '../services/reply-coordinator.js';
-import { Runtime } from '../protocol/index.js';
+import { Runtime } from '../packages/core/src/index.js';
 import { normalizeSettings, selectPageAdapter, urlMatchesPattern, validateUrlRule } from '../services/extension-rules.js';
 
 // This Mac's shared jsdom resolves an optional canvas package with a missing native

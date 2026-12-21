@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseDsl, Runtime, SafeEvaluator } from '../protocol/index.js';
+import { parseDsl, Runtime, SafeEvaluator } from '../packages/core/src/index.js';
 import { parseReply } from '../services/reply-coordinator.js';
 
 const declarations = `{@body const macs=[{id:0},{id:1},{id:2}]}

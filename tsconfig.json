@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
@@ -9,7 +13,23 @@
     "skipLibCheck": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "types": []
+    "types": [],
+    "paths": {
+      "@open-intelligent-ui/core": [
+        "./packages/core/src/index.ts"
+      ],
+      "@open-intelligent-ui/react": [
+        "./packages/react/src/index.ts"
+      ],
+      "@open-intelligent-ui/react/styles.css": [
+        "./packages/react/src/styles.css"
+      ]
+    }
   },
-  "include": ["protocol", "ui", "services", "packages", "test", "vite.config.ts"]
+  "include": [
+    "services",
+    "packages",
+    "test",
+    "vite.config.ts"
+  ]
 }

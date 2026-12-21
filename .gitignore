@@ -13,3 +13,9 @@
 /test/fixtures/*.reference.txt
 /test/fixtures/*.provenance.json
 /test/fixtures/provenance.json
+
+# Generated workspace package outputs (root LICENSE is the source).
+/packages/*/dist/
+/packages/core/LICENSE
+/packages/react/LICENSE
+/packages/*/node_modules/

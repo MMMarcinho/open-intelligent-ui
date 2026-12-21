@@ -2,10 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { parseDsl, parseDslPreview, Runtime, validateDocument } from '../protocol/index.js';
+import { parseDsl, parseDslPreview, Runtime, validateDocument } from '../packages/core/src/index.js';
 import { parseReplyParts } from '../services/reply-coordinator.js';
 
-const { UIRenderer } = await import(new URL('../dist/lib/packages/react-ui/index.js', import.meta.url).href);
+const { UIRenderer } = await import(new URL('../dist/lib/packages/react/src/index.js', import.meta.url).href);
 const array = JSON.stringify(Array.from({ length: 20 }, (_, i) => i));
 const loop = (levels: number) => Array.from({ length: levels }, (_, i) => `{#each ${array} as item${i}}`).join('') +
   '<text>leaf</text>' + '{/each}'.repeat(levels);

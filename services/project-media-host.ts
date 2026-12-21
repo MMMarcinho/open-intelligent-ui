@@ -1,4 +1,4 @@
-import type { HostAdapter, ResourceRequest, Value } from '../protocol/types.js';
+import type { HostAdapter, ResourceRequest, Value } from '@open-intelligent-ui/core';
 
 export const projectImageQueries = {
   banner: 'iui:readme-banner',

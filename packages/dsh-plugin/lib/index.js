@@ -1,7 +1,7 @@
-// packages/dsh-plugin/src/index.ts
+// src/index.ts
 import { readFileSync } from "node:fs";
 
-// node_modules/@deepseek-ai/cosmokit/lib/index.js
+// ../../node_modules/@deepseek-ai/cosmokit/lib/index.js
 function isNullable(value) {
   return value === null || value === void 0;
 }
@@ -226,7 +226,7 @@ var Time;
   Time2.template = template;
 })(Time || (Time = {}));
 
-// node_modules/@deepseek-ai/schemastery/lib/index.mjs
+// ../../node_modules/@deepseek-ai/schemastery/lib/index.mjs
 var kSchema = /* @__PURE__ */ Symbol.for("schemastery");
 var kValidationError = /* @__PURE__ */ Symbol.for("ValidationError");
 globalThis.__schemastery_index__ ??= 0;
@@ -867,7 +867,7 @@ defineMethod("transform", [
   "preserve"
 ], ({ inner }, isInner) => inner.toString(isInner));
 
-// packages/dsh-plugin/src/index.ts
+// src/index.ts
 var inject = ["systemPrompt"];
 var Config = Schema.object({ enabled: Schema.boolean().default(false).volatile() });
 function apply(ctx, config) {

@@ -1,4 +1,4 @@
-import styles from '../../ui/styles.css';
+import styles from '@open-intelligent-ui/react/styles.css';
 import { SiteAdapterRegistry } from '../../services/adapter-registry.js';
 import { DeepSeekAdapter } from '../../services/adapters/deepseek.js';
 import { ReplyCoordinator } from '../../services/reply-coordinator.js';

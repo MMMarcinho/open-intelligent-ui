@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ThemeProvider, type ThemeMode } from '../theme/index.js';
-import { byName, safeColor, safeCssSize, RenderBudget, RenderBudgetExceeded, type Attribute, type Node, type Runtime } from '../../protocol/index.js';
+import { byName, safeColor, safeCssSize, RenderBudget, RenderBudgetExceeded, type Attribute, type Node, type Runtime } from '@open-intelligent-ui/core';
 import { Text, Title, Caption, Badge, Code, MathText, Label, Bold, Italic, Underline, Strikethrough, Icon, Blockquote, CodeBlock } from '../components/text/index.js';
 import { Box, Row, Column, Flow, Card, Grid, GridItem, FlowItem, CarouselItem, Divider, Spacer, Table, TableRow, TableCell, List, ListItem, Popover, PopoverTrigger, PopoverContent, Carousel } from '../components/layout/index.js';
 import { Button, Pressable, Input, Textarea, Select, Checkbox, RadioGroup, Radio, Slider, DatePicker, SegmentedControl, type SelectOption } from '../components/interaction/index.js';
