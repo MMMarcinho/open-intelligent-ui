@@ -14,6 +14,7 @@
     "packages/core/src/export-schema.ts",
     "packages/muse-app-adapter/examples/build-token-calculator.ts",
     "packages/muse-app-adapter/theme/export-css.ts",
+    "packages/compiler/dist",
     "packages/core/dist",
     "packages/react/dist"
   ]

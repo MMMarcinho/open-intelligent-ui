@@ -16,6 +16,7 @@
 
 # Generated workspace package outputs (root LICENSE is the source).
 /packages/*/dist/
+/packages/compiler/LICENSE
 /packages/core/LICENSE
 /packages/react/LICENSE
 /packages/*/node_modules/

@@ -9,7 +9,7 @@
 ## 实现边界
 
 - `services/adapters/deepseek.ts` 只选择助手正文；用户消息、思考区、正文外复制/反馈控件不是协议源。代码围栏保留为惰性文本。
-- `packages/core/src/parser.ts` 的预览入口只投影语法完整的节点，并让未闭合容器承载已有的完整子节点与安全文本。半截标签、属性、表达式、声明和原始代码块不补写闭合符，也不提交执行；声明和组件表达式的依赖未就绪时先等待。
+- `packages/compiler/src/parser.ts` 的预览入口只投影语法完整的节点，并让未闭合容器承载已有的完整子节点与安全文本。半截标签、属性、表达式、声明和原始代码块不补写闭合符，也不提交执行；声明和组件表达式的依赖未就绪时先等待。
 - `services/reply-coordinator.ts` 节流观察、按文本和可见 AST 去重、维护每条回复的运行时、处理路由切换和节点更替。首个安全 UI 片段出现前保留网站原文；流式尾部暂缺时保留上一帧预览。DeepSeek 在同一消息节点内替换正文时移动原预览，不重建运行时。关闭后断开观察器、清理预览并恢复原文。
 - `services/reply-view.tsx` 在 Shadow DOM 内沿用真实 parser、`Runtime`、`UIRenderer` 和项目样式。移除了 `showPlainText`，协议声明前的空白不再撑出大块空隙。原正文只在有效预览可见时隐藏，始终保留在 DOM 中。
 - `services/extension-rules.ts` 独立管理持久化总开关、默认站点和自定义 URL/路由规则。`services/adapter-registry.ts` 可注册更多站点 DOM 适配器；目前只提供 DeepSeek。MV3 service worker 只为用户授权的自定义来源注册内容脚本，默认静态匹配仍限于 DeepSeek。

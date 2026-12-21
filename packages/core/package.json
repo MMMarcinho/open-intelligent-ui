@@ -14,6 +14,7 @@
     }
   },
   "dependencies": {
-    "acorn": "8.18.0"
+    "acorn": "8.18.0",
+    "@open-intelligent-ui/compiler": "0.1.0"
   }
 }

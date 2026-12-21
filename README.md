@@ -55,7 +55,8 @@ npm run build       # 库、JSON Schema 和静态演示
 
 | 工作区 | 职责 | 产物 |
 | --- | --- | --- |
-| `@open-intelligent-ui/core` | DSL 解析、AST 校验、Schema、受限运行时和宿主接口，不依赖 React | ESM + 类型声明 |
+| [`@open-intelligent-ui/compiler`](docs/COMPILER.zh-CN.md) | DSL 编译、增量预览、Web Worker，无运行时依赖 | ESM + 类型声明 |
+| `@open-intelligent-ui/core` | 兼容解析入口、AST 校验、Schema、受限运行时和宿主接口，不依赖 React | ESM + 类型声明 |
 | `@open-intelligent-ui/react` | React 渲染 SDK、组件、主题和样式，依赖 core | ESM + 类型声明 + CSS |
 | `@open-intelligent-ui/chrome-extension` | Chrome 宿主和 DeepSeek 网页接线 | 可加载的 MV3 目录，不通过 npm 安装 |
 | `open-intelligent-ui-dsh-plugin` | DSH Web / Desktop 宿主接线 | Host 与浏览器双入口插件 |

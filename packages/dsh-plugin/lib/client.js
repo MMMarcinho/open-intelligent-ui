@@ -42,10 +42,10 @@ module.exports = __toCommonJS(client_exports);
 var import_react8 = __toESM(require("react"), 1);
 var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primitives");
 
-// ../core/src/types.ts
+// ../compiler/src/types.ts
 var limits = { sourceBytes: 2e5, nodes: 2e3, renderNodes: 2e3, depth: 32, expressionSteps: 5e3, arrayItems: 1e3, stringLength: 2e4, actionLength: 8e3 };
 
-// ../core/src/registry.ts
+// ../compiler/src/registry.ts
 var local = "\u672C\u5730 React \u5B9E\u73B0";
 var host = "\u9700\u5BBF\u4E3B\u8D44\u6E90\u6216\u6388\u6743";
 var registry = [
@@ -56,28 +56,8 @@ var registry = [
 ];
 var componentNames = new Set(registry.map((x) => x.name));
 var byName = new Map(registry.map((x) => [x.name, x]));
-var safeUrl = (url) => {
-  try {
-    const u = new URL(url);
-    if (!["https:", "http:"].includes(u.protocol)) return null;
-    return u.href;
-  } catch {
-    return null;
-  }
-};
-var safeCssSize = (value) => {
-  if (typeof value === "number" && Number.isFinite(value)) return `${Math.max(0, Math.min(2e3, value))}px`;
-  if (typeof value === "string" && /^(?:\d+(?:\.\d+)?(?:px|%|rem|em|vh|vw)|auto)$/.test(value)) return value;
-  return void 0;
-};
-var safeColor = (value) => {
-  if (typeof value !== "string") return void 0;
-  if (/^#[0-9a-fA-F]{3,8}$/.test(value)) return value;
-  const colors2 = { primary: "var(--iui-primary)", success: "var(--iui-success)", warning: "var(--iui-warning)", danger: "var(--iui-danger)", info: "var(--iui-info)", secondary: "var(--iui-text-muted)", tertiary: "var(--iui-text-muted)", default: "var(--iui-text)", subtle: "var(--iui-border)", "surface-secondary": "var(--iui-surface-muted)", "surface-tertiary": "var(--iui-surface-tertiary)", surface: "var(--iui-surface)" };
-  return colors2[value];
-};
 
-// ../core/src/parser.ts
+// ../compiler/src/parser.ts
 function balanced(source, start, open = "{", close = "}") {
   let depth = 0, quote = "";
   for (let i2 = start; i2 < source.length; i2++) {
@@ -218,19 +198,44 @@ function committed(nodes, openContainers = false) {
   for (const n of nodes) {
     if (n.kind === "element" || n.kind === "if" || n.kind === "each") {
       const children = committed(n.children, openContainers);
-      if (n.span.end >= 0) result.push({ ...n, children });
-      else if (openContainers && children.length) result.push({ ...n, children });
+      if (n.span.end >= 0) result.push({ ...n, span: { ...n.span }, children });
+      else if (openContainers && children.length) result.push({ ...n, span: { ...n.span }, children });
     } else if (n.span.end >= 0) result.push(n);
   }
   return result;
 }
+var Cursor = class {
+  diagnostics = [];
+  declarations = [];
+  children = [];
+  stack = [];
+  offset = 0;
+  textStart = 0;
+  count = 0;
+};
+function overBudget(messageId, end) {
+  return { protocol: "iui/0.1", messageId, declarations: [], children: [], diagnostics: [
+    { code: "source_budget", message: "\u8F93\u5165\u8D85\u8FC7 200 KB", span: { start: 0, end }, severity: "error" }
+  ], complete: false };
+}
+var encoder = new TextEncoder();
 function parseDsl(source, messageId = "preview", final = true, openContainers = false) {
-  const diagnostics = [], declarations = [], children = [];
-  if (new TextEncoder().encode(source).length > limits.sourceBytes) {
-    return { protocol: "iui/0.1", messageId, declarations, children, diagnostics: [{ code: "source_budget", message: "\u8F93\u5165\u8D85\u8FC7 200 KB", span: { start: 0, end: source.length }, severity: "error" }], complete: false };
+  if (source.length > limits.sourceBytes || encoder.encode(source).length > limits.sourceBytes)
+    return overBudget(messageId, source.length);
+  return scan(source, messageId, final, openContainers, new Cursor());
+}
+function scan(source, messageId, final, openContainers, cursor) {
+  const { diagnostics, declarations, children, stack } = cursor;
+  let { offset: i2, textStart, count } = cursor;
+  let target = stack.at(-1)?.node.children ?? children;
+  let savedLength = target.length, savedDiagnostics = diagnostics.length;
+  function checkpoint() {
+    cursor.offset = i2;
+    cursor.textStart = textStart;
+    cursor.count = count;
+    savedLength = target.length;
+    savedDiagnostics = diagnostics.length;
   }
-  const stack = [];
-  let target = children, i2 = 0, textStart = 0, count = 0;
   const flush = (end) => {
     if (end > textStart) target.push({ kind: "text", text: source.slice(textStart, end), span: { start: textStart, end } });
     textStart = end;
@@ -287,6 +292,7 @@ function parseDsl(source, messageId = "preview", final = true, openContainers = 
         if (d) declarations.push(d);
         i2 = end;
         textStart = i2;
+        checkpoint();
         continue;
       }
       if (source.startsWith("{#if ", i2) || source.startsWith("{#each ", i2)) {
@@ -314,6 +320,7 @@ function parseDsl(source, messageId = "preview", final = true, openContainers = 
         } else diagnostics.push({ code: "directive_syntax", message: "\u65E0\u6548\u5FAA\u73AF\u6216\u6761\u4EF6\u6307\u4EE4", span: { start: i2, end }, severity: "error" });
         i2 = end;
         textStart = i2;
+        checkpoint();
         continue;
       }
       if (source.startsWith("{/if}", i2) || source.startsWith("{/each}", i2)) {
@@ -326,6 +333,7 @@ function parseDsl(source, messageId = "preview", final = true, openContainers = 
         } else diagnostics.push({ code: "mismatched_close", message: `\u610F\u5916\u7684 ${name} \u7ED3\u675F\u6307\u4EE4`, span: { start: i2, end }, severity: "error" });
         i2 = end;
         textStart = i2;
+        checkpoint();
         continue;
       }
       if (source[i2] === "<" && /^<\/?[A-Za-z][\w-]*/.test(source.slice(i2))) {
@@ -358,6 +366,8 @@ function parseDsl(source, messageId = "preview", final = true, openContainers = 
           add({ kind: "element", name, attributes: attrs, children: [], rawContent: content, span: { start: i2, end: closing.end } });
           i2 = closing.end;
           textStart = i2;
+          if (source[i2] === "\n" || source.startsWith("\r\n", i2)) checkpoint();
+          else if (!final) break;
           continue;
         }
         if (close) {
@@ -382,6 +392,7 @@ function parseDsl(source, messageId = "preview", final = true, openContainers = 
         }
         i2 = end;
         textStart = i2;
+        checkpoint();
         continue;
       }
       if (stack.length > 0 && source[i2] === "{" && !source.startsWith("{@", i2) && !source.startsWith("{#", i2)) {
@@ -393,10 +404,11 @@ function parseDsl(source, messageId = "preview", final = true, openContainers = 
             add({ kind: "expression", source: expr, span: { start: i2, end } });
             i2 = end;
             textStart = i2;
+            checkpoint();
             continue;
           }
         }
-        if (openContainers && end < 0) {
+        if (!final && end < 0) {
           diagnostics.push({ code: "incomplete_expression", message: "\u8868\u8FBE\u5F0F\u672A\u7ED3\u675F", span: { start: i2, end: source.length }, severity: "warning" });
           break;
         }
@@ -408,6 +420,11 @@ function parseDsl(source, messageId = "preview", final = true, openContainers = 
       if (openContainers && (source.slice(i2) === "<" || source.slice(i2) === "</")) {
         diagnostics.push({ code: "incomplete_tag", message: "\u6807\u7B7E\u672A\u7ED3\u675F", span: { start: i2, end: source.length }, severity: "warning" });
         break;
+      }
+      if (!final && i2 === cursor.offset && !/[<{\\`~]/.test(source[i2])) {
+        while (i2 < source.length && !/[<{\\`~]/.test(source[i2])) i2++;
+        checkpoint();
+        continue;
       }
       i2++;
     }
@@ -422,7 +439,25 @@ function parseDsl(source, messageId = "preview", final = true, openContainers = 
     diagnostics.push({ code: "unclosed_tag", message: `\u672A\u95ED\u5408 ${entry.name}`, span: { start: entry.node.span.start, end: source.length }, severity: final ? "error" : "warning" });
     if (final) entry.node.span.end = source.length;
   }
-  return { protocol: "iui/0.1", messageId, declarations, children: final ? children : committed(children, openContainers), diagnostics, complete: final && diagnostics.every((d) => d.severity !== "error") };
+  if (final) return {
+    protocol: "iui/0.1",
+    messageId,
+    declarations,
+    children,
+    diagnostics,
+    complete: diagnostics.every((d) => d.severity !== "error")
+  };
+  const preview = {
+    protocol: "iui/0.1",
+    messageId,
+    declarations: declarations.slice(),
+    children: committed(children, openContainers),
+    diagnostics: diagnostics.slice(),
+    complete: false
+  };
+  target.length = savedLength;
+  diagnostics.length = savedDiagnostics;
+  return preview;
 }
 function parseDslPreview(source, messageId = "preview") {
   return parseDsl(source, messageId, false, true);
@@ -6474,6 +6509,28 @@ var Runtime = class {
       }
     }
   }
+};
+
+// ../core/src/registry.ts
+var safeUrl = (url) => {
+  try {
+    const u = new URL(url);
+    if (!["https:", "http:"].includes(u.protocol)) return null;
+    return u.href;
+  } catch {
+    return null;
+  }
+};
+var safeCssSize = (value) => {
+  if (typeof value === "number" && Number.isFinite(value)) return `${Math.max(0, Math.min(2e3, value))}px`;
+  if (typeof value === "string" && /^(?:\d+(?:\.\d+)?(?:px|%|rem|em|vh|vw)|auto)$/.test(value)) return value;
+  return void 0;
+};
+var safeColor = (value) => {
+  if (typeof value !== "string") return void 0;
+  if (/^#[0-9a-fA-F]{3,8}$/.test(value)) return value;
+  const colors2 = { primary: "var(--iui-primary)", success: "var(--iui-success)", warning: "var(--iui-warning)", danger: "var(--iui-danger)", info: "var(--iui-info)", secondary: "var(--iui-text-muted)", tertiary: "var(--iui-text-muted)", default: "var(--iui-text)", subtle: "var(--iui-border)", "surface-secondary": "var(--iui-surface-muted)", "surface-tertiary": "var(--iui-surface-tertiary)", surface: "var(--iui-surface)" };
+  return colors2[value];
 };
 
 // ../core/src/schema.ts
